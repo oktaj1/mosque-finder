@@ -18,4 +18,4 @@ Missing a mosque? Add it on openstreetmap.org, then refresh.
 ## Run locally
 `python3 -m http.server 8000` and open http://localhost:8000
 
-Map data © OpenStreetMap contributors. Map library: Leaflet 1.9.4 (BSD-2).
+Map data © OpenStreetMap contributors, available under the Open Database License (ODbL). The files in `data/` are derived from it and shared under the same license. Map library: Leaflet 1.9.4 (BSD-2).
