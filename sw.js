@@ -1,8 +1,8 @@
 /* Mosque Finder offline support: app files are saved on install; map tiles you have viewed are kept (up to 400). */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP = 'mf-app-' + VERSION;
 const TILES = 'mf-tiles';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/mosques.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/mosques.json', 'data/walk-graph.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const MAX_TILES = 400;
 
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

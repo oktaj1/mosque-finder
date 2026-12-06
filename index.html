@@ -58,6 +58,16 @@ h2{font-size:15px;font-weight:700;color:var(--muted);margin:20px 2px 6px}
 .list{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
 .row:hover{background:var(--green-soft)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--green-soft);border-radius:12px;padding:4px;margin-top:12px}
+.mode{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:15px;min-height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.mode svg{width:18px;height:18px}
+.mode[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.mode:focus-visible,.extlink:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.route{margin:12px 0 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.route small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.route.bad{color:var(--danger);font-size:15px;font-weight:600}
+.extlinks{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.extlink{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;min-height:32px;display:inline-flex;align-items:center}
 .row .dot{width:28px;height:28px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center}
 .row .dot svg{width:16px;height:16px}
 .row .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -100,15 +110,22 @@ h2{font-size:15px;font-weight:700;color:var(--muted);margin:20px 2px 6px}
     <h3 id="cardName"></h3>
     <p class="meta" id="cardMeta"></p>
     <p class="note" id="cardNote"></p>
+    <div class="modes" role="group" id="modes">
+      <button type="button" class="mode" data-mode="walk" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M9.5 21l2-6 2.5 2v5M11.5 15l-1-5 3-2 2 3h3M10.5 10L7 12v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="walkMode">Në këmbë</span></button>
+      <button type="button" class="mode" data-mode="car" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M3 16h18v3h-3M3 16v3h3M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="1.5" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1.5" fill="currentColor"/></svg><span data-t="carMode">Me makinë</span></button>
+    </div>
+    <p class="route" id="routeInfo" aria-live="polite"></p>
     <div class="actions">
-      <a class="btn primary" id="dirBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13v-2h5m-2-2l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="directions">Udhëzime</span></a>
-      <a class="btn" id="appleBtn" href="#" target="_blank" rel="noopener" hidden>Apple Maps</a>
-      <button type="button" class="btn" id="showBtn" data-t="show">Shfaq në hartë</button>
+      <button type="button" class="btn primary" id="routeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13v-2h5m-2-2l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="showRoute">Shfaq rrugën</span></button>
+    </div>
+    <div class="extlinks">
+      <a class="extlink" id="dirBtn" href="#" target="_blank" rel="noopener" data-t="openGoogle">Hap në Google Maps</a>
+      <a class="extlink" id="appleBtn" href="#" target="_blank" rel="noopener" hidden data-t="openApple">Hap në Apple Maps</a>
     </div>
   </div>
   <h2 id="listTitle"></h2>
   <ol class="list" id="list"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ol>
-  <p class="foot"><span data-t="data">Të dhënat e hartës:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+  <p class="foot"><span data-t="data">Të dhënat e hartës:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. <span data-t="carCredit">Rrugët me makinë:</span> <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS / OSRM</a></p>
 </section>
 
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -122,8 +139,14 @@ const DOT_SVG = MOSQUE_SVG.replaceAll('#fff', 'currentColor');
 
 const T = {
   sq: { title: 'Xhamitë e Gjilanit', find: 'Gjej xhaminë më të afërt', locating: 'Duke gjetur vendndodhjen…', again: 'Gjej sërish', nearest: 'Më e afërta', selected: 'Xhamia e zgjedhur', walk: m => 'rreth ' + m + ' min në këmbë', straight: 'Largësia në vijë ajrore. Rruga mund të jetë pak më e gjatë.', fromCenter: 'nga qendra e Gjilanit', directions: 'Udhëzime', show: 'Shfaq në hartë', closest: 'Më të afërtat për ty', all: n => 'Të gjitha xhamitë (' + n + ')', data: 'Të dhënat e hartës:', mapLabel: 'Harta e xhamive', switchTo: 'Switch to English',
+    walkMode: 'Në këmbë', carMode: 'Me makinë', modesLabel: 'Mënyra e udhëtimit', showRoute: 'Shfaq rrugën', openGoogle: 'Hap në Google Maps', openApple: 'Hap në Apple Maps', carCredit: 'Rrugët me makinë:',
+    routing: 'Duke llogaritur rrugën…', walkRes: (d, m) => d + ' · ' + m + ' min në këmbë', carRes: (d, m) => d + ' · ' + m + ' min me makinë', routeNote: 'Rruga sipas hartës OpenStreetMap.',
+    walkFail: 'Rruga në këmbë nuk u gjet. Provo Google Maps.', carFail: 'Rruga me makinë nuk u ngarkua. Kontrollo internetin ose provo Google Maps.',
     denied: 'Nuk u lejua vendndodhja. Aktivizoje te Cilësimet e telefonit (Privatësia > Vendndodhja) dhe provo sërish.', unavail: 'Vendndodhja nuk u gjet. Provo jashtë ose aktivizo GPS, pastaj provo sërish.', timeout: 'Gjetja e vendndodhjes zgjati shumë. Provo sërish.', unsupported: 'Ky shfletues nuk e mbështet vendndodhjen. Zgjidh një xhami nga lista.', far: d => 'Je rreth ' + d + ' km larg Gjilanit. Kjo hartë mbulon vetëm zonën e Gjilanit.', loadErr: 'Lista e xhamive nuk u ngarkua. Kontrollo internetin dhe rifresko faqen.', you: 'Ti je këtu' },
   en: { title: 'Gjilan Mosques', find: 'Find nearest mosque', locating: 'Finding your location…', again: 'Find again', nearest: 'Nearest', selected: 'Selected mosque', walk: m => 'about ' + m + ' min walk', straight: 'Straight-line distance. The walking route may be a bit longer.', fromCenter: 'from Gjilan center', directions: 'Directions', show: 'Show on map', closest: 'Closest to you', all: n => 'All mosques (' + n + ')', data: 'Map data:', mapLabel: 'Map of mosques', switchTo: 'Ndërro në shqip',
+    walkMode: 'Walk', carMode: 'Car', modesLabel: 'How you travel', showRoute: 'Show route', openGoogle: 'Open in Google Maps', openApple: 'Open in Apple Maps', carCredit: 'Car routes:',
+    routing: 'Finding the route…', walkRes: (d, m) => d + ' · ' + m + ' min walk', carRes: (d, m) => d + ' · ' + m + ' min by car', routeNote: 'Route based on OpenStreetMap streets.',
+    walkFail: 'No walking route found. Try Google Maps.', carFail: 'The car route did not load. Check your connection or try Google Maps.',
     denied: 'Location access was blocked. Turn it on in your phone settings (Privacy > Location) and try again.', unavail: 'Your location could not be found. Try outdoors or turn on GPS, then try again.', timeout: 'Finding your location took too long. Please try again.', unsupported: 'This browser cannot share your location. Pick a mosque from the list.', far: d => 'You are about ' + d + ' km from Gjilan. This map only covers the Gjilan area.', loadErr: 'The mosque list did not load. Check your connection and refresh the page.', you: 'You are here' }
 };
 let lang = 'sq';
@@ -166,6 +189,147 @@ function refreshPins() {
   }
 }
 
+/* ---------- routes ---------- */
+/* Walking: calculated on the phone from data/walk-graph.json (OpenStreetMap streets, offline, unlimited).
+   Driving: from the free FOSSGIS OSRM service used by openstreetmap.org (needs internet). */
+const RT = { graph: null, loading: null, mode: 'walk', line: null, casing: null, res: null, err: null, busy: false, token: 0, forId: null };
+try { const v = localStorage.getItem('mf-mode'); if (v === 'walk' || v === 'car') RT.mode = v; } catch (e) { RT.mode = 'walk'; }
+async function fetchJSON(url, tries = 3) {
+  for (let i = 0; ; i++) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) { const e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+      return await res.json();
+    } catch (e) {
+      clearTimeout(timer);
+      if ((e.status && e.status < 500 && e.status !== 429) || i >= tries - 1) throw e;
+      await new Promise(r => setTimeout(r, 600 * 2 ** i));
+    }
+  }
+}
+function loadGraph() {
+  if (RT.graph) return Promise.resolve(RT.graph);
+  if (!RT.loading) RT.loading = fetchJSON('data/walk-graph.json').then(raw => {
+    const n = raw.n.length / 2, lat = new Float64Array(n), lon = new Float64Array(n);
+    let y = 0, x = 0;
+    for (let i = 0; i < n; i++) { y += raw.n[2 * i]; x += raw.n[2 * i + 1]; lat[i] = raw.o[0] + y / raw.q; lon[i] = raw.o[1] + x / raw.q; }
+    const deg = new Uint32Array(n), pairs = [];
+    for (const w of raw.w) { let a = w[0]; for (let j = 1; j < w.length; j++) { const b = a + w[j]; pairs.push(a, b); deg[a]++; deg[b]++; a = b; } }
+    const start = new Uint32Array(n + 1);
+    for (let i = 0; i < n; i++) start[i + 1] = start[i] + deg[i];
+    const to = new Uint32Array(start[n]), wt = new Float32Array(start[n]), fill = start.slice(0, n);
+    const mLat = 111320, mLon = 111320 * Math.cos(raw.o[0] * Math.PI / 180);
+    for (let e = 0; e < pairs.length; e += 2) {
+      const a = pairs[e], b = pairs[e + 1], d = Math.hypot((lat[a] - lat[b]) * mLat, (lon[a] - lon[b]) * mLon);
+      to[fill[a]] = b; wt[fill[a]++] = d; to[fill[b]] = a; wt[fill[b]++] = d;
+    }
+    RT.graph = { n, lat, lon, start, to, wt, mLat, mLon, pairs: Uint32Array.from(pairs) };
+    return RT.graph;
+  }).catch(e => { RT.loading = null; throw e; });
+  return RT.loading;
+}
+/* Attach a point to the closest spot ON a street (not just the closest corner). */
+function snap(g, p) {
+  let best = null, bd = Infinity;
+  const px = p[1] * g.mLon, py = p[0] * g.mLat;
+  for (let e = 0; e < g.pairs.length; e += 2) {
+    const a = g.pairs[e], b = g.pairs[e + 1];
+    const ax = g.lon[a] * g.mLon, ay = g.lat[a] * g.mLat, bx = g.lon[b] * g.mLon, by = g.lat[b] * g.mLat;
+    const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+    const tt = len2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
+    const qx = ax + tt * dx, qy = ay + tt * dy, d = (px - qx) ** 2 + (py - qy) ** 2;
+    if (d < bd) { bd = d; best = { a, b, tt, q: [qy / g.mLat, qx / g.mLon], ends: [{ i: a, d: Math.sqrt(len2) * tt }, { i: b, d: Math.sqrt(len2) * (1 - tt) }] }; }
+  }
+  best.off = Math.sqrt(bd);
+  return best;
+}
+/* A* from the two ends of the start street to the two ends of the target street, with a binary heap. */
+function shortest(g, from, to) {
+  const dist = new Float64Array(g.n).fill(Infinity), prev = new Int32Array(g.n).fill(-1), done = new Uint8Array(g.n);
+  const hk = [], hv = [];
+  const push = (k, v) => { let i = hk.length; hk.push(k); hv.push(v); while (i > 0) { const pa = (i - 1) >> 1; if (hk[pa] <= hk[i]) break; [hk[pa], hk[i]] = [hk[i], hk[pa]]; [hv[pa], hv[i]] = [hv[i], hv[pa]]; i = pa; } };
+  const pop = () => { const v = hv[0], lk = hk.pop(), lv = hv.pop(); if (hk.length) { hk[0] = lk; hv[0] = lv; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < hk.length && hk[l] < hk[m]) m = l; if (r < hk.length && hk[r] < hk[m]) m = r; if (m === i) break; [hk[m], hk[i]] = [hk[i], hk[m]]; [hv[m], hv[i]] = [hv[i], hv[m]]; i = m; } } return v; };
+  const tq = to.q, h = i => Math.hypot((g.lat[i] - tq[0]) * g.mLat, (g.lon[i] - tq[1]) * g.mLon);
+  /* same street: walk straight along it */
+  if ((from.a === to.a && from.b === to.b) || (from.a === to.b && from.b === to.a)) {
+    const seg = Math.hypot((from.q[0] - to.q[0]) * g.mLat, (from.q[1] - to.q[1]) * g.mLon);
+    return { coords: [from.q, to.q], meters: seg };
+  }
+  for (const s0 of from.ends) if (s0.d < dist[s0.i]) { dist[s0.i] = s0.d; push(s0.d + h(s0.i), s0.i); }
+  const goal = new Map(to.ends.map(e => [e.i, e.d]));
+  let bestTotal = Infinity, bestEnd = -1;
+  while (hk.length) {
+    const top = hk[0];
+    if (top >= bestTotal) break;
+    const u = pop();
+    if (done[u]) continue;
+    done[u] = 1;
+    if (goal.has(u) && dist[u] + goal.get(u) < bestTotal) { bestTotal = dist[u] + goal.get(u); bestEnd = u; }
+    for (let e = g.start[u]; e < g.start[u + 1]; e++) { const v = g.to[e], nd = dist[u] + g.wt[e]; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; push(nd + h(v), v); } }
+  }
+  if (bestEnd < 0) return null;
+  const coords = [];
+  for (let v = bestEnd; v !== -1; v = prev[v]) coords.push([g.lat[v], g.lon[v]]);
+  coords.reverse();
+  return { coords: [from.q, ...coords, to.q], meters: bestTotal };
+}
+async function onlineRoute(profile, from, to) {
+  const url = 'https://routing.openstreetmap.de/routed-' + profile + '/route/v1/driving/' + from[1] + ',' + from[0] + ';' + to[1] + ',' + to[0] + '?overview=full&geometries=geojson';
+  const body = await fetchJSON(url, 2);
+  const r = body.routes && body.routes[0];
+  if (!r) throw new Error('no route');
+  return { coords: r.geometry.coordinates.map(c => [c[1], c[0]]), meters: r.distance, minutes: Math.max(1, Math.round(r.duration / 60)) };
+}
+async function walkRoute(from, to) {
+  const g = await loadGraph(), a = snap(g, from), b = snap(g, to);
+  if (a.off > 1500) return onlineRoute('foot', from, to);   /* outside our street network: ask the online service */
+  const r = shortest(g, a, b);
+  if (!r) throw new Error('no route');
+  const meters = r.meters + a.off + b.off;
+  return { coords: [from, ...r.coords, to], meters, minutes: Math.max(1, Math.round(meters / 80)) };
+}
+function clearRoute() {
+  RT.token++; RT.res = null; RT.err = null; RT.busy = false; RT.forId = null;
+  if (RT.line) { map.removeLayer(RT.line); RT.line = null; }
+  if (RT.casing) { map.removeLayer(RT.casing); RT.casing = null; }
+}
+function drawRoute(res) {
+  if (RT.line) map.removeLayer(RT.line);
+  if (RT.casing) map.removeLayer(RT.casing);
+  const css = getComputedStyle(document.documentElement);
+  const color = RT.mode === 'car' ? (css.getPropertyValue('--you').trim() || '#2f7fe0') : (css.getPropertyValue('--green').trim() || '#0b6b4f');
+  RT.casing = L.polyline(res.coords, { color: '#ffffff', weight: 9, opacity: 0.9, interactive: false }).addTo(map);
+  RT.line = L.polyline(res.coords, RT.mode === 'car' ? { color, weight: 6, opacity: 0.95, interactive: false } : { color, weight: 6, opacity: 0.95, dashArray: '2 10', lineCap: 'round', interactive: false }).addTo(map);
+  map.fitBounds(RT.line.getBounds(), Object.assign({ maxZoom: 17 }, sheetPadding()));
+}
+async function routeTo(id) {
+  const m = state.mosques.find(x => x.id === id);
+  if (!m || !state.me) return;
+  const token = ++RT.token;
+  RT.busy = true; RT.err = null; RT.res = null; RT.forId = id;
+  renderCard();
+  try {
+    const res = RT.mode === 'car' ? await onlineRoute('car', state.me, [m.lat, m.lon]) : await walkRoute(state.me, [m.lat, m.lon]);
+    if (token !== RT.token) return;
+    RT.res = res; drawRoute(res);
+  } catch (e) {
+    if (token !== RT.token) return;
+    RT.err = RT.mode === 'car' ? 'carFail' : 'walkFail';
+    console.warn('Route failed:', e.message);
+  }
+  RT.busy = false;
+  renderCard();
+}
+function setMode(mode) {
+  if (mode === RT.mode) return;
+  RT.mode = mode;
+  try { localStorage.setItem('mf-mode', mode); } catch (e) { /* storage blocked */ }
+  const id = state.selId || state.nearestId;
+  if (state.me && id) routeTo(id); else renderCard();
+}
+
 /* ---------- panel ---------- */
 function renderCard() {
   const id = state.selId || state.nearestId;
@@ -178,9 +342,19 @@ function renderCard() {
   $('cardName').textContent = nameOf(m);
   $('cardMeta').textContent = fmtDist(d) + (state.me ? (d <= 5 ? ' · ' + t('walk')(walkMin(d)) : '') : ' ' + t('fromCenter'));
   $('cardNote').textContent = state.me ? t('straight') : (m.source === 'auto' ? '' : m.place && !nameOf(m).includes(m.place) ? m.place : '');
-  $('dirBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lon + '&travelmode=walking';
-  $('appleBtn').href = 'https://maps.apple.com/?daddr=' + m.lat + ',' + m.lon + '&dirflg=w';
+  $('dirBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lon + '&travelmode=' + (RT.mode === 'car' ? 'driving' : 'walking');
+  $('appleBtn').href = 'https://maps.apple.com/?daddr=' + m.lat + ',' + m.lon + '&dirflg=' + (RT.mode === 'car' ? 'd' : 'w');
   $('appleBtn').hidden = !isIOS;
+  document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === RT.mode)));
+  const info = $('routeInfo'), forThis = RT.forId === id;
+  info.classList.toggle('bad', forThis && !!RT.err);
+  if (forThis && RT.busy) info.textContent = t('routing');
+  else if (forThis && RT.err) info.textContent = t(RT.err);
+  else if (forThis && RT.res) { info.textContent = t(RT.mode === 'car' ? 'carRes' : 'walkRes')(fmtDist(RT.res.meters / 1000), RT.res.minutes); const sm = document.createElement('small'); sm.textContent = t('routeNote'); info.append(sm); }
+  else info.textContent = '';
+  $('routeBtn').hidden = forThis && (RT.busy || !!RT.res);
+  $('cardNote').hidden = forThis && (RT.busy || !!RT.res);
+  $('cardMeta').hidden = forThis && !!RT.res;
 }
 function renderList() {
   const rows = sorted(), shown = state.me ? rows.slice(0, 5) : rows;
@@ -200,8 +374,10 @@ function renderList() {
 }
 function render() { renderCard(); renderList(); refreshPins(); }
 function select(id, fly) {
+  if (RT.forId !== id) clearRoute();
   state.selId = id;
   render();
+  if (state.me && RT.forId !== id) { routeTo(id); fly = false; }
   const m = state.mosques.find(x => x.id === id);
   if (fly && m) map.flyTo([m.lat, m.lon], Math.max(map.getZoom(), 16), { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.6 });
   if (window.innerWidth < 900) $('sheet').scrollTo({ top: 0, behavior: 'smooth' });
@@ -213,6 +389,7 @@ function applyLang() {
   document.title = t('title');
   document.querySelectorAll('[data-t]').forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
   $('map').setAttribute('aria-label', t('mapLabel'));
+  $('modes').setAttribute('aria-label', t('modesLabel'));
   $('langBtn').textContent = lang === 'sq' ? 'EN' : 'SQ';
   $('langBtn').setAttribute('aria-label', t('switchTo'));
   if (state.me) $('findLabel').textContent = t('again');
@@ -244,13 +421,22 @@ function locate() {
     render();
     if (away > FAR_KM) map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
     else map.fitBounds(L.latLngBounds([me, [best.m.lat, best.m.lon]]), Object.assign({ maxZoom: 17 }, sheetPadding()));
+    clearRoute(); routeTo(best.m.id);
+    if (state.pendingRoute) { const pid = state.pendingRoute; state.pendingRoute = null; if (pid !== best.m.id) select(pid, false); }
   }, err => {
     btn.disabled = false; $('findLabel').textContent = state.me ? t('again') : t('find');
     say(err.code === 1 ? 'denied' : err.code === 3 ? 'timeout' : 'unavail', null, true);
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 $('findBtn').addEventListener('click', locate);
-$('showBtn').addEventListener('click', () => { const id = state.selId || state.nearestId; if (id) select(id, true); });
+$('routeBtn').addEventListener('click', () => {
+  const id = state.selId || state.nearestId;
+  if (!id) return;
+  if (!state.me) { state.pendingRoute = id; locate(); return; }
+  routeTo(id);
+});
+document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+loadGraph().catch(() => { /* loaded again on first walking route */ });
 
 /* ---------- start ---------- */
 async function loadData() {

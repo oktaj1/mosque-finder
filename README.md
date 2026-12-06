@@ -8,8 +8,13 @@ Albanian by default, with an English switch. Installs on phones from the browser
 2. Type the real name in `your_name_sq` (and optionally `your_name_en`). Leave other columns as they are.
 3. Run `python3 tools/build_data.py`.
 
-## Refresh mosques from OpenStreetMap
+## Refresh mosques and streets from OpenStreetMap
 `python3 tools/fetch_osm.py` then `python3 tools/build_data.py`.
+Streets for walking routes: `python3 tools/fetch_roads.py` then `python3 tools/build_graph.py`.
+
+## Routes
+Walking routes are calculated on the phone from `data/walk-graph.json` (offline, no limits).
+Car routes come from the free FOSSGIS OSRM service (routing.openstreetmap.de), which needs internet and is meant for light use.
 Missing a mosque? Add it on openstreetmap.org, then refresh.
 
 ## Test
