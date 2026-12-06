@@ -1,2 +1,4 @@
 .DS_Store
 __pycache__/
+# large raw downloads; rebuilt with tools/fetch_roads.py
+data/*/roads-raw.json

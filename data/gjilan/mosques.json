@@ -1,6 +1,7 @@
 [
  {
   "id": "way/460152384",
+  "city": "gjilan",
   "lat": 42.464697,
   "lon": 21.469965,
   "name_sq": "Xhamia Madhe",
@@ -11,6 +12,7 @@
  },
  {
   "id": "way/460151743",
+  "city": "gjilan",
   "lat": 42.46218,
   "lon": 21.470942,
   "name_sq": "Xhamia \"Mulla Idrizi\"",
@@ -21,6 +23,7 @@
  },
  {
   "id": "way/724746848",
+  "city": "gjilan",
   "lat": 42.465672,
   "lon": 21.464562,
   "name_sq": "Xhami, Dheu i Bardhë I",
@@ -31,6 +34,7 @@
  },
  {
   "id": "way/460202585",
+  "city": "gjilan",
   "lat": 42.467784,
   "lon": 21.467761,
   "name_sq": "Xhamia Medresesë \" Atik Xhamia\"",
@@ -41,6 +45,7 @@
  },
  {
   "id": "way/654263470",
+  "city": "gjilan",
   "lat": 42.47205,
   "lon": 21.468979,
   "name_sq": "Xhami, Dheu i Bardhë I",
@@ -51,6 +56,7 @@
  },
  {
   "id": "way/412949511",
+  "city": "gjilan",
   "lat": 42.472119,
   "lon": 21.456344,
   "name_sq": "Xhamia Dardania II",
@@ -61,6 +67,7 @@
  },
  {
   "id": "way/460316631",
+  "city": "gjilan",
   "lat": 42.453621,
   "lon": 21.455485,
   "name_sq": "Xhamia \"El Kudus\"",
@@ -71,6 +78,7 @@
  },
  {
   "id": "way/459215761",
+  "city": "gjilan",
   "lat": 42.44683,
   "lon": 21.472077,
   "name_sq": "Xhamia \"Ebu Hanife\"",
@@ -81,6 +89,7 @@
  },
  {
   "id": "way/835999282",
+  "city": "gjilan",
   "lat": 42.444665,
   "lon": 21.481383,
   "name_sq": "Xhami, Gjilan",
@@ -91,6 +100,7 @@
  },
  {
   "id": "way/504669702",
+  "city": "gjilan",
   "lat": 42.456736,
   "lon": 21.432441,
   "name_sq": "Xhami, Livoq i Epërm",
@@ -101,6 +111,7 @@
  },
  {
   "id": "node/4948150930",
+  "city": "gjilan",
   "lat": 42.456735,
   "lon": 21.432435,
   "name_sq": "Xhami, Livoq i Epërm",
@@ -111,6 +122,7 @@
  },
  {
   "id": "way/587437388",
+  "city": "gjilan",
   "lat": 42.452993,
   "lon": 21.506416,
   "name_sq": "Xhami, Malishevë",
@@ -121,6 +133,7 @@
  },
  {
   "id": "way/1342205913",
+  "city": "gjilan",
   "lat": 42.472447,
   "lon": 21.425715,
   "name_sq": "Xhami, Pasjak",
@@ -131,6 +144,7 @@
  },
  {
   "id": "way/443610364",
+  "city": "gjilan",
   "lat": 42.4273,
   "lon": 21.48179,
   "name_sq": "Xhamia e Fshatiti Velekincë",
@@ -141,6 +155,7 @@
  },
  {
   "id": "way/727021081",
+  "city": "gjilan",
   "lat": 42.427157,
   "lon": 21.481841,
   "name_sq": "Xhami, Velekincë",
@@ -151,6 +166,7 @@
  },
  {
   "id": "way/675789493",
+  "city": "gjilan",
   "lat": 42.459753,
   "lon": 21.523174,
   "name_sq": "Xhami, Maleshevë e Epërme",
@@ -161,6 +177,7 @@
  },
  {
   "id": "way/677255586",
+  "city": "gjilan",
   "lat": 42.437079,
   "lon": 21.512602,
   "name_sq": "Xhami, Uglar",
@@ -171,6 +188,7 @@
  },
  {
   "id": "way/280201295",
+  "city": "gjilan",
   "lat": 42.423197,
   "lon": 21.486322,
   "name_sq": "Xhamia vjetër",
@@ -181,6 +199,7 @@
  },
  {
   "id": "way/646288788",
+  "city": "gjilan",
   "lat": 42.478319,
   "lon": 21.525722,
   "name_sq": "Xhami, Vërbicë e Kmetocit",
@@ -191,6 +210,7 @@
  },
  {
   "id": "way/645232753",
+  "city": "gjilan",
   "lat": 42.490797,
   "lon": 21.522847,
   "name_sq": "Xhami, Kmetoc",
@@ -201,6 +221,7 @@
  },
  {
   "id": "way/460319601",
+  "city": "gjilan",
   "lat": 42.42161,
   "lon": 21.419959,
   "name_sq": "Xhamia e Fshatit Cërrnicë",
@@ -211,6 +232,7 @@
  },
  {
   "id": "way/1012799861",
+  "city": "gjilan",
   "lat": 42.496645,
   "lon": 21.404719,
   "name_sq": "Xhamia e Bresalcit",
@@ -221,6 +243,7 @@
  },
  {
   "id": "way/1415215106",
+  "city": "gjilan",
   "lat": 42.474135,
   "lon": 21.549388,
   "name_sq": "Xhami, Miresh",
@@ -231,6 +254,7 @@
  },
  {
   "id": "way/723860898",
+  "city": "gjilan",
   "lat": 42.513203,
   "lon": 21.518766,
   "name_sq": "Xhami, Përlepnicë",
@@ -241,6 +265,7 @@
  },
  {
   "id": "way/1416349448",
+  "city": "gjilan",
   "lat": 42.416058,
   "lon": 21.408872,
   "name_sq": "Xhami, Vrapçiq",
@@ -251,6 +276,7 @@
  },
  {
   "id": "way/673618546",
+  "city": "gjilan",
   "lat": 42.453952,
   "lon": 21.560997,
   "name_sq": "Xhami, Bukovik",
@@ -261,6 +287,7 @@
  },
  {
   "id": "way/1341828569",
+  "city": "gjilan",
   "lat": 42.48279,
   "lon": 21.377835,
   "name_sq": "Xhami, Ponesh",
@@ -271,6 +298,7 @@
  },
  {
   "id": "way/674816629",
+  "city": "gjilan",
   "lat": 42.472747,
   "lon": 21.569515,
   "name_sq": "Xhami, Dobërçan",
@@ -281,6 +309,7 @@
  },
  {
   "id": "way/674816638",
+  "city": "gjilan",
   "lat": 42.473876,
   "lon": 21.571691,
   "name_sq": "Xhami, Dobërçan",
@@ -291,6 +320,7 @@
  },
  {
   "id": "way/1201793061",
+  "city": "gjilan",
   "lat": 42.386969,
   "lon": 21.473891,
   "name_sq": "Xhami, Lladovë",
@@ -301,6 +331,7 @@
  },
  {
   "id": "way/1416349467",
+  "city": "gjilan",
   "lat": 42.398112,
   "lon": 21.401871,
   "name_sq": "Xhami, Devajë",
@@ -311,6 +342,7 @@
  },
  {
   "id": "way/1341586264",
+  "city": "gjilan",
   "lat": 42.382507,
   "lon": 21.448279,
   "name_sq": "Xhami, Nasalë",
@@ -321,6 +353,7 @@
  },
  {
   "id": "way/1088129264",
+  "city": "gjilan",
   "lat": 42.486517,
   "lon": 21.58135,
   "name_sq": "Xhami, Petroc",
@@ -331,6 +364,7 @@
  },
  {
   "id": "way/860065458",
+  "city": "gjilan",
   "lat": 42.42976,
   "lon": 21.581477,
   "name_sq": "Xhami, Pogragjë",

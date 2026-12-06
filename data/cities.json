@@ -1,0 +1,4 @@
+[
+  { "id": "gjilan", "name_sq": "Gjilan", "name_en": "Gjilan", "center": [42.4635, 21.4694], "radius_km": 10, "core_km": 3 },
+  { "id": "prishtina", "name_sq": "Prishtinë", "name_en": "Prishtina", "center": [42.6629, 21.1655], "radius_km": 10, "core_km": 5 }
+]

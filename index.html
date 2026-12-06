@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Xhamitë e Gjilanit</title>
-<meta name="description" content="Gjej xhaminë më të afërt në Gjilan. Find the nearest mosque in Gjilan, Kosovo.">
+<title>Xhamitë</title>
+<meta name="description" content="Gjej xhaminë më të afërt në Gjilan dhe Prishtinë. Find the nearest mosque in Gjilan and Prishtina, Kosovo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -29,10 +29,19 @@
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
 #map{position:fixed;inset:0;background:var(--line)}
-.bar{position:fixed;z-index:1001;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
-.brand,.lang{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:999px;box-shadow:0 2px 10px var(--shadow)}
+.bar{position:fixed;z-index:1001;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;pointer-events:none}
+.brand,.lang,.citybtn{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:999px;box-shadow:0 2px 10px var(--shadow)}
 .brand{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;font-weight:700;font-size:16px}
 .brand svg{width:24px;height:24px;flex:none}
+.citywrap{position:relative;pointer-events:auto}
+.citybtn{appearance:none;border:0;font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 8px 0 14px;display:inline-flex;align-items:center;gap:2px;cursor:pointer;color:var(--green)}
+.citybtn svg{width:20px;height:20px}
+.citymenu{position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:var(--panel);border-radius:14px;box-shadow:0 6px 24px var(--shadow);padding:6px;display:grid;gap:2px}
+.citymenu button{appearance:none;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:16px;text-align:left;min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.citymenu button:hover,.citymenu button[aria-checked="true"]{background:var(--green-soft)}
+.citymenu small{color:var(--muted);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.citybtn:focus-visible,.citymenu button:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.spacer{flex:1}
 .lang{appearance:none;border:0;font:inherit;font-weight:700;font-size:14px;min-width:44px;min-height:40px;padding:0 12px;cursor:pointer}
 .lang:focus-visible,.cta:focus-visible,.btn:focus-visible,.row:focus-visible{outline:3px solid var(--you);outline-offset:2px}
 .sheet{position:fixed;z-index:1000;left:0;right:0;bottom:0;max-height:52svh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-radius:20px 20px 0 0;box-shadow:0 -4px 24px var(--shadow);padding:10px max(var(--space),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + var(--space)) max(var(--space),env(safe-area-inset-left,0px))}
@@ -106,7 +115,9 @@ h2{font-size:15px;font-weight:700;color:var(--muted);margin:20px 2px 6px}
 <body>
 <div id="map" role="region" aria-label="Harta e xhamive"></div>
 <header class="bar">
-  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-.6 1.6-3.6 2.7-4.6 5.4C6.6 10.6 7.6 12 7.6 12h8.8s1-1.4.2-3.6C15.6 5.7 12.6 4.6 12 3z" fill="var(--green)"/><path d="M5 12h14v9H5zM19.5 7v14M4.5 7v14" stroke="var(--green)" stroke-width="1.8" fill="none"/><path d="M10 21v-4a2 2 0 0 1 4 0v4" fill="var(--green)"/></svg><span data-t="title">Xhamitë e Gjilanit</span></div>
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-.6 1.6-3.6 2.7-4.6 5.4C6.6 10.6 7.6 12 7.6 12h8.8s1-1.4.2-3.6C15.6 5.7 12.6 4.6 12 3z" fill="var(--green)"/><path d="M5 12h14v9H5zM19.5 7v14M4.5 7v14" stroke="var(--green)" stroke-width="1.8" fill="none"/><path d="M10 21v-4a2 2 0 0 1 4 0v4" fill="var(--green)"/></svg><span data-t="title">Xhamitë</span></div>
+  <div class="citywrap"><button type="button" class="citybtn" id="cityBtn" aria-haspopup="true" aria-expanded="false"><span id="cityName">Gjilan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="citymenu" id="cityMenu" role="menu" hidden></div></div>
+  <span class="spacer"></span>
   <button type="button" class="lang" id="langBtn" aria-label="Switch to English">EN</button>
 </header>
 <div class="fabs">
@@ -140,28 +151,30 @@ h2{font-size:15px;font-weight:700;color:var(--muted);margin:20px 2px 6px}
 <script>
 {
 const $ = id => document.getElementById(id);
-const CENTER = [42.4635, 21.4694];
+let CITIES = [];
+const cityOf = id => CITIES.find(c => c.id === id) || CITIES[0];
+const cityName = c => lang === 'sq' ? c.name_sq : c.name_en;
 const FAR_KM = 25;
 const MOSQUE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-.6 1.6-3.6 2.7-4.6 5.4C6.6 10.6 7.6 12 7.6 12h8.8s1-1.4.2-3.6C15.6 5.7 12.6 4.6 12 3z" fill="#fff"/><path d="M5 12.5h14V21H5z" fill="#fff"/><path d="M19.6 7.5V21M4.4 7.5V21" stroke="#fff" stroke-width="1.6"/></svg>';
 const DOT_SVG = MOSQUE_SVG.replaceAll('#fff', 'currentColor');
 
 const T = {
-  sq: { title: 'Xhamitë e Gjilanit', find: 'Gjej xhaminë më të afërt', locating: 'Duke gjetur vendndodhjen…', again: 'Gjej sërish', nearest: 'Më e afërta', selected: 'Xhamia e zgjedhur', walk: m => 'rreth ' + m + ' min në këmbë', straight: 'Largësia në vijë ajrore. Rruga mund të jetë pak më e gjatë.', fromCenter: 'nga qendra e Gjilanit', directions: 'Udhëzime', show: 'Shfaq në hartë', closest: 'Më të afërtat për ty', all: n => 'Të gjitha xhamitë (' + n + ')', data: 'Të dhënat e hartës:', mapLabel: 'Harta e xhamive', switchTo: 'Switch to English',
+  sq: { title: 'Xhamitë', find: 'Gjej xhaminë më të afërt', locating: 'Duke gjetur vendndodhjen…', again: 'Gjej sërish', nearest: 'Më e afërta', selected: 'Xhamia e zgjedhur', walk: m => 'rreth ' + m + ' min në këmbë', straight: 'Largësia në vijë ajrore. Rruga mund të jetë pak më e gjatë.', fromCenter: 'nga qendra e qytetit', directions: 'Udhëzime', show: 'Shfaq në hartë', closest: 'Më të afërtat për ty', all: n => 'Të gjitha xhamitë (' + n + ')', data: 'Të dhënat e hartës:', mapLabel: 'Harta e xhamive', switchTo: 'Switch to English',
     walkMode: 'Në këmbë', carMode: 'Me makinë', modesLabel: 'Mënyra e udhëtimit', showRoute: 'Shfaq rrugën', back: 'Kthehu', meLabel: 'Vendndodhja ime', allLabel: 'Shfaq të gjitha xhamitë', carCredit: 'Rrugët me makinë:',
     routing: 'Duke llogaritur rrugën…', walkRes: (d, m) => d + ' · ' + m + ' min në këmbë', carRes: (d, m) => d + ' · ' + m + ' min me makinë', routeNote: 'Rruga sipas hartës OpenStreetMap.',
-    walkFail: 'Rruga në këmbë nuk u gjet për këtë xhami.', carFail: 'Rruga me makinë nuk u ngarkua. Kontrollo internetin dhe provo sërish.',
-    denied: 'Nuk u lejua vendndodhja. Aktivizoje te Cilësimet e telefonit (Privatësia > Vendndodhja) dhe provo sërish.', unavail: 'Vendndodhja nuk u gjet. Provo jashtë ose aktivizo GPS, pastaj provo sërish.', timeout: 'Gjetja e vendndodhjes zgjati shumë. Provo sërish.', unsupported: 'Ky shfletues nuk e mbështet vendndodhjen. Zgjidh një xhami nga lista.', far: d => 'Je rreth ' + d + ' km larg Gjilanit. Kjo hartë mbulon vetëm zonën e Gjilanit.', loadErr: 'Lista e xhamive nuk u ngarkua. Kontrollo internetin dhe rifresko faqen.', you: 'Ti je këtu' },
-  en: { title: 'Gjilan Mosques', find: 'Find nearest mosque', locating: 'Finding your location…', again: 'Find again', nearest: 'Nearest', selected: 'Selected mosque', walk: m => 'about ' + m + ' min walk', straight: 'Straight-line distance. The walking route may be a bit longer.', fromCenter: 'from Gjilan center', directions: 'Directions', show: 'Show on map', closest: 'Closest to you', all: n => 'All mosques (' + n + ')', data: 'Map data:', mapLabel: 'Map of mosques', switchTo: 'Ndërro në shqip',
+    walkFail: 'Rruga në këmbë nuk u gjet për këtë xhami.', tooFarWalk: 'Kjo xhami është shumë larg për të ecur. Zgjidh "Me makinë".', carFail: 'Rruga me makinë nuk u ngarkua. Kontrollo internetin dhe provo sërish.',
+    denied: 'Nuk u lejua vendndodhja. Aktivizoje te Cilësimet e telefonit (Privatësia > Vendndodhja) dhe provo sërish.', unavail: 'Vendndodhja nuk u gjet. Provo jashtë ose aktivizo GPS, pastaj provo sërish.', timeout: 'Gjetja e vendndodhjes zgjati shumë. Provo sërish.', unsupported: 'Ky shfletues nuk e mbështet vendndodhjen. Zgjidh një xhami nga lista.', far: a => 'Je rreth ' + a.d + ' km larg qyteteve në hartë (' + a.names + '). Po tregojmë xhaminë më të afërt nga lista.', cityLabel: 'Zgjidh qytetin', mosquesN: n => n + ' xhami', loadErr: 'Lista e xhamive nuk u ngarkua. Kontrollo internetin dhe rifresko faqen.', you: 'Ti je këtu' },
+  en: { title: 'Mosques', find: 'Find nearest mosque', locating: 'Finding your location…', again: 'Find again', nearest: 'Nearest', selected: 'Selected mosque', walk: m => 'about ' + m + ' min walk', straight: 'Straight-line distance. The walking route may be a bit longer.', fromCenter: 'from the city center', directions: 'Directions', show: 'Show on map', closest: 'Closest to you', all: n => 'All mosques (' + n + ')', data: 'Map data:', mapLabel: 'Map of mosques', switchTo: 'Ndërro në shqip',
     walkMode: 'Walk', carMode: 'Car', modesLabel: 'How you travel', showRoute: 'Show route', back: 'Back', meLabel: 'My location', allLabel: 'Show all mosques', carCredit: 'Car routes:',
     routing: 'Finding the route…', walkRes: (d, m) => d + ' · ' + m + ' min walk', carRes: (d, m) => d + ' · ' + m + ' min by car', routeNote: 'Route based on OpenStreetMap streets.',
-    walkFail: 'No walking route found for this mosque.', carFail: 'The car route did not load. Check your connection and try again.',
-    denied: 'Location access was blocked. Turn it on in your phone settings (Privacy > Location) and try again.', unavail: 'Your location could not be found. Try outdoors or turn on GPS, then try again.', timeout: 'Finding your location took too long. Please try again.', unsupported: 'This browser cannot share your location. Pick a mosque from the list.', far: d => 'You are about ' + d + ' km from Gjilan. This map only covers the Gjilan area.', loadErr: 'The mosque list did not load. Check your connection and refresh the page.', you: 'You are here' }
+    walkFail: 'No walking route found for this mosque.', tooFarWalk: 'This mosque is too far to walk. Choose "Car".', carFail: 'The car route did not load. Check your connection and try again.',
+    denied: 'Location access was blocked. Turn it on in your phone settings (Privacy > Location) and try again.', unavail: 'Your location could not be found. Try outdoors or turn on GPS, then try again.', timeout: 'Finding your location took too long. Please try again.', unsupported: 'This browser cannot share your location. Pick a mosque from the list.', far: a => 'You are about ' + a.d + ' km from the cities on this map (' + a.names + '). Showing the nearest mosque from the list.', cityLabel: 'Choose city', mosquesN: n => n + ' mosques', loadErr: 'The mosque list did not load. Check your connection and refresh the page.', you: 'You are here' }
 };
 let lang = 'sq';
 try { const v = localStorage.getItem('mf-lang'); if (v === 'en' || v === 'sq') lang = v; } catch (e) { lang = 'sq'; }
 const t = key => T[lang][key];
 
-const state = { mosques: [], me: null, nearestId: null, selId: null, markers: new Map(), youMarker: null, youCircle: null, msgKey: null, msgArg: null, msgBad: false };
+const state = { city: 'gjilan', mosques: [], me: null, nearestId: null, selId: null, markers: new Map(), youMarker: null, youCircle: null, msgKey: null, msgArg: null, msgBad: false };
 
 /* ---------- helpers ---------- */
 function km(a, b) {
@@ -172,8 +185,10 @@ function km(a, b) {
 const fmtDist = d => d < 1 ? Math.round(d * 1000 / 10) * 10 + ' m' : d.toFixed(d < 10 ? 1 : 0).replace('.', lang === 'sq' ? ',' : '.') + ' km';
 const walkMin = d => Math.max(1, Math.round(d * 1.25 / 4.8 * 60));   /* straight line x1.25 for streets, 4.8 km/h */
 const nameOf = m => lang === 'sq' ? m.name_sq : m.name_en;
-const origin = () => state.me || CENTER;
-const sorted = () => state.mosques.map(m => ({ m, d: km(origin(), [m.lat, m.lon]) })).sort((a, b) => a.d - b.d);
+const origin = () => state.me || cityOf(state.city).center;
+const byDist = list => list.map(m => ({ m, d: km(origin(), [m.lat, m.lon]) })).sort((a, b) => a.d - b.d);
+const cityMosques = () => state.mosques.filter(m => m.city === state.city);
+const sorted = () => byDist(cityMosques());
 
 function say(key, arg, bad) {
   state.msgKey = key; state.msgArg = arg; state.msgBad = !!bad;
@@ -183,7 +198,7 @@ function say(key, arg, bad) {
 }
 
 /* ---------- map ---------- */
-const map = L.map('map', { zoomControl: false, attributionControl: true }).setView(CENTER, 14);
+const map = L.map('map', { zoomControl: false, attributionControl: true }).setView([42.56, 21.32], 10);   /* refit to the chosen city once data loads */
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
 function pinIcon(kind) { return L.divIcon({ className: '', html: '<div class="pin ' + kind + '">' + MOSQUE_SVG + '</div>', iconSize: kind.includes('near') ? [42, 42] : [34, 34], iconAnchor: kind.includes('near') ? [21, 42] : [17, 34] }); }
 function sheetPadding() { return window.innerWidth >= 900 ? { paddingTopLeft: [420, 80], paddingBottomRight: [40, 40] } : { paddingTopLeft: [30, 80], paddingBottomRight: [30, $('sheet').offsetHeight + 20] }; }
@@ -199,7 +214,7 @@ function refreshPins() {
 /* ---------- routes ---------- */
 /* Walking: calculated on the phone from data/walk-graph.json (OpenStreetMap streets, offline, unlimited).
    Driving: from the free FOSSGIS OSRM service used by openstreetmap.org (needs internet). */
-const RT = { graph: null, loading: null, mode: 'walk', line: null, casing: null, res: null, err: null, busy: false, token: 0, forId: null };
+const RT = { graphs: {}, loadings: {}, mode: 'walk', line: null, casing: null, res: null, err: null, busy: false, token: 0, forId: null };
 try { const v = localStorage.getItem('mf-mode'); if (v === 'walk' || v === 'car') RT.mode = v; } catch (e) { RT.mode = 'walk'; }
 async function fetchJSON(url, tries = 3) {
   for (let i = 0; ; i++) {
@@ -216,9 +231,9 @@ async function fetchJSON(url, tries = 3) {
     }
   }
 }
-function loadGraph() {
-  if (RT.graph) return Promise.resolve(RT.graph);
-  if (!RT.loading) RT.loading = fetchJSON('data/walk-graph.json').then(raw => {
+function loadGraph(cityId) {
+  if (RT.graphs[cityId]) return Promise.resolve(RT.graphs[cityId]);
+  if (!RT.loadings[cityId]) RT.loadings[cityId] = fetchJSON('data/' + cityId + '/walk-graph.json').then(raw => {
     const n = raw.n.length / 2, lat = new Float64Array(n), lon = new Float64Array(n);
     let y = 0, x = 0;
     for (let i = 0; i < n; i++) { y += raw.n[2 * i]; x += raw.n[2 * i + 1]; lat[i] = raw.o[0] + y / raw.q; lon[i] = raw.o[1] + x / raw.q; }
@@ -232,10 +247,10 @@ function loadGraph() {
       const a = pairs[e], b = pairs[e + 1], d = Math.hypot((lat[a] - lat[b]) * mLat, (lon[a] - lon[b]) * mLon);
       to[fill[a]] = b; wt[fill[a]++] = d; to[fill[b]] = a; wt[fill[b]++] = d;
     }
-    RT.graph = { n, lat, lon, start, to, wt, mLat, mLon, pairs: Uint32Array.from(pairs) };
-    return RT.graph;
-  }).catch(e => { RT.loading = null; throw e; });
-  return RT.loading;
+    RT.graphs[cityId] = { n, lat, lon, start, to, wt, mLat, mLon, pairs: Uint32Array.from(pairs) };
+    return RT.graphs[cityId];
+  }).catch(e => { RT.loadings[cityId] = null; throw e; });
+  return RT.loadings[cityId];
 }
 /* Attach a point to the closest spot ON a street (not just the closest corner). */
 function snap(g, p) {
@@ -289,8 +304,8 @@ async function onlineRoute(profile, from, to) {
   if (!r) throw new Error('no route');
   return { coords: r.geometry.coordinates.map(c => [c[1], c[0]]), meters: r.distance, minutes: Math.max(1, Math.round(r.duration / 60)) };
 }
-async function walkRoute(from, to) {
-  const g = await loadGraph(), a = snap(g, from), b = snap(g, to);
+async function walkRoute(from, to, cityId) {
+  const g = await loadGraph(cityId), a = snap(g, from), b = snap(g, to);
   if (a.off > 1500) return onlineRoute('foot', from, to);   /* outside our street network: ask the online service */
   const r = shortest(g, a, b);
   if (!r) throw new Error('no route');
@@ -315,10 +330,18 @@ async function routeTo(id) {
   const m = state.mosques.find(x => x.id === id);
   if (!m || !state.me) return;
   const token = ++RT.token;
-  RT.busy = true; RT.err = null; RT.res = null; RT.forId = id;
+  RT.err = null; RT.res = null; RT.forId = id;
+  /* more than 15 km on foot is not a useful route: suggest the car instead */
+  if (RT.mode === 'walk' && km(state.me, [m.lat, m.lon]) > 15) {
+    RT.busy = false; RT.err = 'tooFarWalk';
+    if (RT.line) { map.removeLayer(RT.line); RT.line = null; }
+    if (RT.casing) { map.removeLayer(RT.casing); RT.casing = null; }
+    renderCard(); return;
+  }
+  RT.busy = true;
   renderCard();
   try {
-    const res = RT.mode === 'car' ? await onlineRoute('car', state.me, [m.lat, m.lon]) : await walkRoute(state.me, [m.lat, m.lon]);
+    const res = RT.mode === 'car' ? await onlineRoute('car', state.me, [m.lat, m.lon]) : await walkRoute(state.me, [m.lat, m.lon], m.city);
     if (token !== RT.token) return;
     RT.res = res; drawRoute(res);
   } catch (e) {
@@ -378,7 +401,34 @@ function renderList() {
 }
 function render() { renderCard(); renderList(); refreshPins(); syncSheet(); }
 /* ---------- back / home, my location, show all ---------- */
-const fitAll = () => map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
+const fitAll = () => { const list = cityMosques(); if (list.length) map.fitBounds(L.latLngBounds(list.map(m => [m.lat, m.lon])), sheetPadding()); };
+/* ---------- city switch ---------- */
+function renderCities() {
+  const c = cityOf(state.city);
+  $('cityName').textContent = cityName(c);
+  $('cityBtn').setAttribute('aria-label', t('cityLabel') + ': ' + cityName(c));
+  $('cityMenu').replaceChildren(...CITIES.map(ci => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(ci.id === state.city));
+    const nm = document.createElement('span'); nm.textContent = cityName(ci);
+    const cnt = document.createElement('small'); cnt.textContent = t('mosquesN')(state.mosques.filter(m => m.city === ci.id).length);
+    b.append(nm, cnt);
+    b.addEventListener('click', () => { closeCityMenu(); setCity(ci.id, true); });
+    return b;
+  }));
+  document.title = t('title') + ' · ' + cityName(c);
+}
+function setCity(id, fit) {
+  if (!CITIES.some(c => c.id === id)) return;
+  state.city = id;
+  try { localStorage.setItem('mf-city', id); } catch (e) { /* storage blocked */ }
+  renderCities();
+  loadGraph(id).catch(() => { /* loaded again on first walking route */ });
+  if (fit) { clearRoute(); state.selId = null; state.nearestId = null; state.home = true; render(); fitAll(); }
+}
+function closeCityMenu() { $('cityMenu').hidden = true; $('cityBtn').setAttribute('aria-expanded', 'false'); }
+$('cityBtn').addEventListener('click', e => { e.stopPropagation(); const open = $('cityMenu').hidden; $('cityMenu').hidden = !open; $('cityBtn').setAttribute('aria-expanded', String(open)); if (open) { const cur = $('cityMenu').querySelector('[aria-checked="true"]'); if (cur) cur.focus(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.citywrap')) closeCityMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCityMenu(); });
 /* the phone's back button / gesture closes the mosque card too */
 function openCardHistory() { if (!(history.state && history.state.card)) history.pushState({ card: 1 }, ''); }
 function goHome() {
@@ -413,7 +463,7 @@ function select(id, fly) {
 /* ---------- language ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
-  document.title = t('title');
+  if (CITIES.length) renderCities();
   document.querySelectorAll('[data-t]').forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
   $('map').setAttribute('aria-label', t('mapLabel'));
   $('modes').setAttribute('aria-label', t('modesLabel'));
@@ -443,12 +493,13 @@ function locate() {
       state.youCircle = L.circle(me, { radius: pos.coords.accuracy, color: youColor, weight: 1, fillOpacity: 0.1 }).addTo(map);
       state.youMarker = L.marker(me, { icon: L.divIcon({ className: '', html: '<div class="you"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 2000, keyboard: false }).addTo(map).bindTooltip(t('you'));
     } else { state.youMarker.setLatLng(me); state.youCircle.setLatLng(me).setRadius(pos.coords.accuracy); }
-    const best = sorted()[0];
+    const best = byDist(state.mosques)[0];
+    if (best.m.city !== state.city) setCity(best.m.city, false);
     state.nearestId = best.m.id; state.selId = null; state.home = false; openCardHistory();
-    const away = km(me, CENTER);
-    if (away > FAR_KM) say('far', Math.round(away)); else say(null);
+    const away = Math.min(...CITIES.map(c => km(me, c.center)));
+    if (away > FAR_KM) say('far', { d: Math.round(away), names: CITIES.map(cityName).join(', ') }); else say(null);
     render();
-    if (away > FAR_KM) map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
+    if (away > FAR_KM) fitAll();
     else map.fitBounds(L.latLngBounds([me, [best.m.lat, best.m.lon]]), Object.assign({ maxZoom: 17 }, sheetPadding()));
     clearRoute(); routeTo(best.m.id);
     if (state.pendingRoute) { const pid = state.pendingRoute; state.pendingRoute = null; if (pid !== best.m.id) select(pid, false); }
@@ -465,22 +516,20 @@ $('routeBtn').addEventListener('click', () => {
   routeTo(id);
 });
 document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-loadGraph().catch(() => { /* loaded again on first walking route */ });
 
 /* ---------- start ---------- */
 async function loadData() {
-  for (let i = 0; i < 3; i++) {
-    try {
-      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch('data/mosques.json', { signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
-    } catch (e) { if (i === 2) throw e; await new Promise(r => setTimeout(r, 600 * 2 ** i)); }
-  }
+  CITIES = (await fetchJSON('data/cities.json')).filter(c => c.id && Array.isArray(c.center));
+  /* one city failing to load should not hide the others */
+  const lists = await Promise.allSettled(CITIES.map(c => fetchJSON('data/' + c.id + '/mosques.json').then(l => l.map(m => Object.assign(m, { city: c.id })))));
+  const ok = lists.filter(r => r.status === 'fulfilled');
+  if (!ok.length) throw new Error('no city data');
+  return ok.flatMap(r => r.value);
 }
 loadData().then(list => {
   state.mosques = list.filter(m => typeof m.lat === 'number' && typeof m.lon === 'number' && m.name_sq);
+  let saved = null; try { saved = localStorage.getItem('mf-city'); } catch (e) { saved = null; }
+  state.city = CITIES.some(c => c.id === saved) ? saved : CITIES[0].id;
   for (const m of state.mosques) {
     const mk = L.marker([m.lat, m.lon], { icon: pinIcon(''), title: m.name_sq, riseOnHover: true }).addTo(map);
     mk.bindTooltip(nameOf(m), { direction: 'top', offset: [0, -30] });
@@ -488,7 +537,9 @@ loadData().then(list => {
     state.markers.set(m.id, mk);
   }
   applyLang();
-  map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
+  setCity(state.city, false);
+  render();
+  fitAll();
 }).catch(() => { $('list').replaceChildren(); say('loadErr', null, true); });
 applyLang();
 if ('serviceWorker' in navigator) {

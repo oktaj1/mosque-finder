@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/walk-graph.json, the compact street network the app uses to calculate walking routes on the phone.
+"""Build data/<city>/walk-graph.json, the compact street network the app uses to calculate walking routes on the phone.
 
 Steps: keep crossings and dead ends, simplify the points between them (about 3 m tolerance), keep only the
 largest connected network (so a route can always be found), then pack coordinates as small integers.
@@ -10,14 +10,13 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "roads-raw.json"
-OUT = ROOT / "data" / "walk-graph.json"
-ORIGIN = (42.4635, 21.4694)
+import cities as city_list
+
 Q = 100000            # 1e-5 degrees, about 1 m
 TOLERANCE_M = 3.0
 M_PER_DEG_LAT = 111320.0
-M_PER_DEG_LON = 111320.0 * math.cos(math.radians(ORIGIN[0]))
+ORIGIN = (0.0, 0.0)
+M_PER_DEG_LON = 111320.0
 
 
 def xy(p):
@@ -48,7 +47,12 @@ def simplify(ids, pos):
     return simplify(ids[: i + 1], pos)[:-1] + simplify(ids[i:], pos)
 
 
-def main():
+def build(city):
+    global ORIGIN, M_PER_DEG_LON
+    ORIGIN = tuple(city["center"])
+    M_PER_DEG_LON = 111320.0 * math.cos(math.radians(ORIGIN[0]))
+    folder = city_list.folder(city)
+    RAW, OUT = folder / "roads-raw.json", folder / "walk-graph.json"
     els = json.loads(RAW.read_text(encoding="utf-8"))["elements"]
     pos = {e["id"]: (e["lat"], e["lon"]) for e in els if e["type"] == "node"}
     ways = [[n for n in e["nodes"] if n in pos] for e in els if e["type"] == "way"]
@@ -105,8 +109,13 @@ def main():
     out = {"v": 1, "o": list(ORIGIN), "q": Q, "n": flat, "w": packed}
     OUT.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     segs = sum(len(c) - 1 for c in chains)
-    print(f"Saved {OUT}: {len(index)} points, {segs} street segments, {OUT.stat().st_size // 1024} KB "
+    print(f"{city['id']}: saved {OUT}: {len(index)} points, {segs} street segments, {OUT.stat().st_size // 1024} KB "
           f"(kept {len(best)} of {len(adj)} connected points)")
+
+
+def main():
+    for city in city_list.load():
+        build(city)
 
 
 if __name__ == "__main__":

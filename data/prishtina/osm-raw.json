@@ -1,0 +1,3051 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-06T14:42:39Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 371547347,
+   "lat": 42.5871235,
+   "lon": 21.06838,
+   "tags": {
+    "is_in": "Kosovo",
+    "name": "Batuse - Batushë",
+    "name:sq": "Batushë",
+    "name:sr": "Батусе",
+    "name:sr-Latn": "Batuse",
+    "place": "village",
+    "wikidata": "Q3304948",
+    "wikipedia": "sq:Batusha (Graçanicë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 371547352,
+   "lat": 42.5642547,
+   "lon": 21.1649869,
+   "tags": {
+    "is_in": "Kosova",
+    "name": "Livađe",
+    "name:sq": "Livaxhë",
+    "name:sr": "Ливађе",
+    "name:sr-Latn": "Livađe",
+    "place": "village",
+    "wikidata": "Q12754548",
+    "wikipedia": "sq:Livagja"
+   }
+  },
+  {
+   "type": "node",
+   "id": 371547354,
+   "lat": 42.5502938,
+   "lon": 21.2071368,
+   "tags": {
+    "is_in": "Kosovo",
+    "name": "Gornja Gušterica",
+    "name:sq": "Gushtericë e Epërme",
+    "name:sr": "Горња Гуштерица",
+    "name:sr-Latn": "Gornja Gušterica",
+    "place": "village",
+    "wikidata": "Q12750333",
+    "wikimedia_commons": "Category:Gornja Gušterica",
+    "wikipedia": "sq:Gushterica e Epërme"
+   }
+  },
+  {
+   "type": "node",
+   "id": 430796564,
+   "lat": 42.686427,
+   "lon": 21.0688561,
+   "tags": {
+    "alt_name": "Kastriot",
+    "name": "Obiliq",
+    "name:hr": "Obilić",
+    "name:mk": "Обилиќ",
+    "name:sq": "Obiliq",
+    "name:sr": "Обилић",
+    "name:sr-Latn": "Obilić",
+    "place": "town",
+    "population": "6864",
+    "wikidata": "Q608274",
+    "wikimedia_commons": "Category:Obilić/Kastriot",
+    "wikipedia": "en:Obiliq"
+   }
+  },
+  {
+   "type": "node",
+   "id": 448554221,
+   "lat": 42.6374516,
+   "lon": 21.0931456,
+   "tags": {
+    "alt_name": "Fushë Kosova",
+    "ele": "543",
+    "name": "Fushë Kosovë",
+    "name:de": "Fushë Kosova",
+    "name:hr": "Kosovo Polje",
+    "name:mk": "Косово Поле",
+    "name:sq": "Fushë Kosovë",
+    "name:sr": "Косово Поље",
+    "name:sr-Latn": "Kosovo Polje",
+    "place": "town",
+    "population": "12919",
+    "wikidata": "Q786124",
+    "wikimedia_commons": "Category:Fushë Kosova",
+    "wikipedia": "sq:Fushë Kosova"
+   }
+  },
+  {
+   "type": "node",
+   "id": 448560188,
+   "lat": 42.6837287,
+   "lon": 21.1793208,
+   "tags": {
+    "name": "Gallapi",
+    "name_1": "Gallap",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 448721265,
+   "lat": 42.6282738,
+   "lon": 21.107764,
+   "tags": {
+    "is_in:country": "Kosovo",
+    "name": "Uglarë - Ugljare",
+    "name:sq": "Uglarë",
+    "name:sr": "Угљаре",
+    "name:sr-Latn": "Ugljare",
+    "place": "village",
+    "wikidata": "Q7877773",
+    "wikipedia": "en:Ugljare, Graçanicë"
+   }
+  },
+  {
+   "type": "node",
+   "id": 603918382,
+   "lat": 42.6712892,
+   "lon": 21.1688226,
+   "tags": {
+    "amenity": "place_of_worship",
+    "name": "Xhamia Jusuf Qelebiu",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 800628617,
+   "lat": 42.6567608,
+   "lon": 21.1776231,
+   "tags": {
+    "addr:city": "Prishtinë",
+    "addr:postcode": "10000",
+    "addr:street": "Rifat Berisha",
+    "amenity": "place_of_worship",
+    "name": "Xhamia",
+    "name:en": "Xhamia Ebu Bekr es-sidik",
+    "name:sq": "EBU BEKER ES SADIK",
+    "opening_hours": "Mo-Su 04:00-12:00",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1559937985,
+   "lat": 42.6159363,
+   "lon": 21.1780549,
+   "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Xhamia në Hajvali",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1828072501,
+   "lat": 42.6533241,
+   "lon": 21.1503216,
+   "tags": {
+    "alt_name": "XHAMIA DARDANIA",
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "int_name": "MOSQUE DARDANIA",
+    "name": "Xhamia \"Dardania\"",
+    "name:de": "Dardania-Moschee",
+    "name:en": "Mosque \"Dardania\"",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2017956737,
+   "lat": 42.5999713,
+   "lon": 21.1922853,
+   "tags": {
+    "alt_name": "Gračanica",
+    "name": "Gračanica",
+    "name:el": "Γκρατσάνιτσα",
+    "name:sq": "Graçanicë",
+    "name:sr": "Грачаница",
+    "name:sr-Latn": "Gračanica",
+    "place": "town",
+    "population": "2686",
+    "postal_code": "10500",
+    "wikidata": "Q1544186",
+    "wikimedia_commons": "Category:Gračanica (Kosovo)",
+    "wikipedia": "en:Gračanica, Kosovo"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2020316746,
+   "lat": 42.6972257,
+   "lon": 21.0970512,
+   "tags": {
+    "name": "Mazgit",
+    "name:de": "Mazgit",
+    "name:en": "Mazgit",
+    "name:sq": "Mazgit",
+    "name:sr": "Мазгит",
+    "name:sr-Latn": "Mazgit",
+    "place": "village",
+    "wikidata": "Q12754743",
+    "wikipedia": "en:Mazgit"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2023657696,
+   "lat": 42.7207888,
+   "lon": 21.1346529,
+   "tags": {
+    "alt_name": "Nëntë Jugoviq",
+    "name": "Bardhosh",
+    "name:sq": "Bardhosh",
+    "name:sr": "Девет Југовића",
+    "name:sr-Latn": "Devet Jugovića",
+    "place": "village",
+    "postal_code": "10520",
+    "wikidata": "Q16507700",
+    "wikipedia": "en:Nëntë Jugoviq"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2306835342,
+   "lat": 42.7069227,
+   "lon": 21.0440069,
+   "tags": {
+    "name": "Plemetin - Plemetina",
+    "name:sq": "Plemetin",
+    "name:sr": "Племетина",
+    "name:sr-Latn": "Plemetina",
+    "place": "village",
+    "wikidata": "Q12757354",
+    "wikipedia": "sq:Plemetini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2333692375,
+   "lat": 42.6118392,
+   "lon": 21.2219966,
+   "tags": {
+    "name": "Badoc",
+    "name:de": "Badoc",
+    "name:en": "Badoc",
+    "name:fr": "Badoc",
+    "name:sq": "Badoc",
+    "name:sr": "Бадовац",
+    "name:sr-Latn": "Badovac",
+    "place": "village",
+    "population": "15",
+    "wikidata": "Q12748645",
+    "wikipedia": "sq:Badoci"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2333692378,
+   "lat": 42.5728721,
+   "lon": 21.24677,
+   "tags": {
+    "ele": "609",
+    "name": "Janjevë",
+    "name:hr": "Janjevo",
+    "name:sq": "janjev",
+    "name:sr": "Јањево",
+    "name:sr-Latn": "Janjevo",
+    "payment:cash": "yes",
+    "place": "village",
+    "population": "3500",
+    "postal_code": "14050",
+    "wikidata": "Q942917",
+    "wikimedia_commons": "Category:Janjevo",
+    "wikipedia": "sq:Janjeva"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2333692398,
+   "lat": 42.6263853,
+   "lon": 21.1555122,
+   "tags": {
+    "name": "Luginë e Thellë",
+    "name:de": "Luginë e Thellë",
+    "name:en": "Deep Valley",
+    "name:fr": "Luginë e Thellë",
+    "name:sq": "Luginë e Thellë",
+    "name:sr": "Дубока Пољана",
+    "name:sr-Latn": "Duboka Poljana",
+    "place": "quarter"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2333692400,
+   "lat": 42.5791371,
+   "lon": 21.2095219,
+   "tags": {
+    "name": "Sushicë - Sušica",
+    "name:sq": "Shushicë",
+    "name:sr": "Сушица",
+    "name:sr-Latn": "Sušica",
+    "place": "village",
+    "wikidata": "Q12759831",
+    "wikipedia": "sq:Shushica (Graçanicë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337810,
+   "lat": 42.5897929,
+   "lon": 21.0458293,
+   "tags": {
+    "name": "Henc",
+    "name:de": "Henc",
+    "name:en": "Henc",
+    "name:sq": "Henc",
+    "name:sr": "Енце",
+    "name:sr-Latn": "Ence",
+    "place": "village",
+    "population": "747",
+    "wikidata": "Q12751587",
+    "wikipedia": "sq:Henca"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337821,
+   "lat": 42.5963994,
+   "lon": 21.1410738,
+   "tags": {
+    "name": "Laplje Selo",
+    "name:sq": "Llapnasellë",
+    "name:sr": "Лапље Село",
+    "name:sr-Latn": "Laplje Selo",
+    "place": "village",
+    "wikidata": "Q6488292",
+    "wikipedia": "sr:Лапље Село"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337836,
+   "lat": 42.5975103,
+   "lon": 21.1200534,
+   "tags": {
+    "name": "Preoce",
+    "name:sq": "Preocë",
+    "name:sr": "Преоце",
+    "name:sr-Latn": "Preoce",
+    "place": "village",
+    "wikidata": "Q10638512",
+    "wikipedia": "sq:Preoci"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337849,
+   "lat": 42.6113773,
+   "lon": 21.0361539,
+   "tags": {
+    "name": "Bardh i Vogël",
+    "name:de": "Bardh i Vogël",
+    "name:en": "Bardh i Vogël",
+    "name:sq": "Bardh i Vogël",
+    "name:sr": "Мали Белаћевац",
+    "name:sr-Latn": "Mali Belaćevac",
+    "place": "village",
+    "population": "494",
+    "wikidata": "Q12754783",
+    "wikipedia": "sq:Bardhi i Vogël"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337863,
+   "lat": 42.6059114,
+   "lon": 21.0714282,
+   "tags": {
+    "name": "Miradi e Poshtme",
+    "name:de": "Miradi e Poshtme",
+    "name:en": "Miradi e Poshtme",
+    "name:sq": "Miradi e Poshtme",
+    "name:sr": "Доње Добрево",
+    "name:sr-Latn": "Donje Dobrevo",
+    "place": "village",
+    "population": "1647",
+    "wikidata": "Q12751072",
+    "wikipedia": "sq:Miradia e Poshtme"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337864,
+   "lat": 42.6108657,
+   "lon": 21.0565044,
+   "tags": {
+    "name": "Vragoli",
+    "name:de": "Vragoli",
+    "name:en": "Vragoli",
+    "name:sq": "Vragoli",
+    "name:sr": "Враголија",
+    "name:sr-Latn": "Vragolija",
+    "place": "village",
+    "population": "1514",
+    "wikidata": "Q12749984",
+    "wikipedia": "sq:Vragolia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337889,
+   "lat": 42.601805,
+   "lon": 21.0894526,
+   "tags": {
+    "name": "Miradi e Epërme",
+    "name:de": "Miradi e Epërme",
+    "name:en": "Miradi e Epërme",
+    "name:sq": "Miradi e Epërme",
+    "name:sr": "Горње Добрево",
+    "name:sr-Latn": "Gornje Dobrevo",
+    "place": "village",
+    "population": "1424",
+    "wikidata": "Q13566385",
+    "wikipedia": "sq:Miradia e Epërme"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2380337899,
+   "lat": 42.6052677,
+   "lon": 21.0280934,
+   "tags": {
+    "name": "Sllatinë e Vogël",
+    "name:de": "Sllatinë e Vogël",
+    "name:en": "Sllatinë e Vogël",
+    "name:sq": "Sllatinë e Vogël",
+    "name:sr": "Мала Слатина",
+    "name:sr-Latn": "Mala Slatina",
+    "place": "village",
+    "population": "598",
+    "wikidata": "Q12754771",
+    "wikipedia": "sq:Sllatina e Vogël"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2391989542,
+   "lat": 42.5701293,
+   "lon": 21.2367587,
+   "tags": {
+    "alt_name": "Teçe",
+    "name": "Teqe",
+    "name:sq": "Teqe",
+    "name:sr": "Тећа",
+    "name:sr-Latn": "Teća",
+    "place": "village",
+    "postal_code": "14050",
+    "wikidata": "Q25576042",
+    "wikipedia": "sq:Teqeja (Lipjan)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2391989838,
+   "lat": 42.5847605,
+   "lon": 21.232234,
+   "tags": {
+    "alt_name": "Shashkovc",
+    "name": "Shashkoc",
+    "name:sq": "Shashkoc",
+    "name:sr": "Шашковац",
+    "name:sr-Latn": "Šaškovac",
+    "place": "village",
+    "wikidata": "Q15660652",
+    "wikipedia": "sq:Shashkoci"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2885136501,
+   "lat": 42.6638771,
+   "lon": 21.1640849,
+   "tags": {
+    "admin_level": "2",
+    "alt_name": "Pristina",
+    "alt_name:sq": "Prishtina",
+    "capital": "yes",
+    "capital_ISO3166-1": "yes",
+    "ele": "650",
+    "name": "Prishtinë",
+    "name:af": "Pristina",
+    "name:am": "ፕርሽቲና",
+    "name:an": "Pristina",
+    "name:ar": "بريشتينا",
+    "name:az": "Priştina",
+    "name:ba": "Приштина",
+    "name:be": "Прышціна",
+    "name:be-tarask": "Прышціна",
+    "name:bg": "Прищина",
+    "name:bn": "প্রিস্টিনা",
+    "name:bo": "པི་རི་སི་ཊི་ན།",
+    "name:br": "Prishtina",
+    "name:bs": "Priština",
+    "name:ca": "Pristina",
+    "name:ce": "Приштина",
+    "name:cnr": "Priština",
+    "name:cnr-Cyrl": "Приштина",
+    "name:cs": "Priština",
+    "name:cy": "Prishtina",
+    "name:da": "Pristina",
+    "name:de": "Pristina",
+    "name:el": "Πρίστινα",
+    "name:en": "Pristina",
+    "name:eo": "Priŝtino",
+    "name:es": "Pristina",
+    "name:et": "Prishtina",
+    "name:eu": "Pristina",
+    "name:fa": "پریشتینا",
+    "name:fi": "Pristina",
+    "name:fr": "Pristina",
+    "name:fy": "Pristina",
+    "name:ga": "Pristine",
+    "name:gd": "Prishtina",
+    "name:gl": "Pristina",
+    "name:gv": "Prishtina",
+    "name:he": "פרישטינה",
+    "name:hr": "Priština",
+    "name:hu": "Pristina",
+    "name:hy": "Պրիշտինա",
+    "name:ia": "Pristina",
+    "name:id": "Pristina",
+    "name:ie": "Priština",
+    "name:io": "Prishtina",
+    "name:is": "Pristína",
+    "name:it": "Pristina",
+    "name:ja": "プリシュティナ",
+    "name:jv": "Priština",
+    "name:ka": "პრიშტინა",
+    "name:kab": "Pristina",
+    "name:kk": "Приштина",
+    "name:kn": "ಪ್ರಿಸ್ಟೀನೆ",
+    "name:ko": "프리슈티나",
+    "name:ku": "Priştîna",
+    "name:kw": "Prishtina",
+    "name:la": "Pristina",
+    "name:lb": "Pristina",
+    "name:li": "Pristina",
+    "name:lt": "Priština",
+    "name:lv": "Priština",
+    "name:mg": "Pristina",
+    "name:mk": "Приштина",
+    "name:ml": "പ്രിസ്റ്റീന",
+    "name:mn": "Приштина",
+    "name:mr": "प्रिस्टिना",
+    "name:ms": "Priština",
+    "name:mt": "Prixtina",
+    "name:nb": "Priština",
+    "name:nl": "Pristina",
+    "name:nn": "Prishtina",
+    "name:oc": "Prishtina",
+    "name:os": "Приштинæ",
+    "name:pa": "ਪ੍ਰਿਸ਼ਤੀਨਾ",
+    "name:pl": "Prisztina",
+    "name:ps": "پریشتینا",
+    "name:pt": "Pristina",
+    "name:ro": "Priștina",
+    "name:ru": "Приштина",
+    "name:sc": "Pristina",
+    "name:sk": "Priština",
+    "name:sl": "Priština",
+    "name:sm": "Pristina",
+    "name:sn": "Pristina",
+    "name:sq": "Prishtinë",
+    "name:sr": "Приштина",
+    "name:sr-Latn": "Priština",
+    "name:sv": "Pristina",
+    "name:sw": "Prishtina",
+    "name:ta": "பிரிஸ்டினா",
+    "name:th": "พริสตีนา",
+    "name:tr": "Priştine",
+    "name:tt": "Приштина",
+    "name:uk": "Приштина",
+    "name:ur": "پرسٹینا",
+    "name:uz": "Prishtina",
+    "name:vi": "Priština",
+    "name:vo": "Prijtina",
+    "name:yo": "Pristina",
+    "name:zh": "普里什蒂纳 / 普里斯提納",
+    "name:zh-Hans": "普里什蒂纳",
+    "name:zh-Hant": "普里斯提納",
+    "place": "city",
+    "population": "161751",
+    "postal_code": "10000",
+    "website": "https://kk.rks-gov.net/prishtina/",
+    "wikidata": "Q25270",
+    "wikimedia_commons": "Category:Pristina",
+    "wikipedia": "en:Pristina"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3235828022,
+   "lat": 42.576031,
+   "lon": 21.2644232,
+   "tags": {
+    "name": "Bukovicë",
+    "name:de": "Bukovicë",
+    "name:en": "Bukovicë",
+    "name:sq": "Bukovicë",
+    "name:sr": "Букавица",
+    "name:sr-Latn": "Bukavica",
+    "place": "village",
+    "postal_code": "14050",
+    "wikidata": "Q12749473",
+    "wikipedia": "sq:Bungeti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611634341,
+   "lat": 42.6619879,
+   "lon": 21.1501106,
+   "tags": {
+    "alt_name": "Arberi",
+    "alt_name_1": "Dragodan",
+    "alt_name_2": "Arbëria",
+    "alt_name_3": "Lagjja Arbëria",
+    "name": "Arbëri",
+    "name:sr": "Драгодан",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611640986,
+   "lat": 42.6431631,
+   "lon": 21.146015,
+   "tags": {
+    "alt_name": "Kalabria",
+    "image": "https://share.google/SxOEAqukRHCfg0xd0",
+    "name": "Kalabria",
+    "name:de": "Kalabria",
+    "name:en": "Kalabria",
+    "name:sq": "Kalabria",
+    "name:sr": "Емшир",
+    "old_name": "Emshir",
+    "place": "suburb",
+    "wikidata": "Q111650859"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611652743,
+   "lat": 42.6504048,
+   "lon": 21.1606768,
+   "tags": {
+    "alt_name": "Ulpiana",
+    "name": "Ulpianë",
+    "name:sr": "Улпијана",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611652744,
+   "lat": 42.6518389,
+   "lon": 21.1536972,
+   "tags": {
+    "name": "Dardania",
+    "name:sr": "Дарданија",
+    "name_1": "Dardani",
+    "place": "suburb",
+    "wikidata": "Q111371154",
+    "wikimedia_commons": "Category:Dardania (Prishtina)",
+    "wikipedia": "sq:Dardania (Prishtinë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611652745,
+   "lat": 42.6499533,
+   "lon": 21.168782,
+   "tags": {
+    "name": "Bregu i Diellit",
+    "name:sr": "Сунчани брег",
+    "place": "suburb",
+    "wikidata": "Q4960386",
+    "wikipedia": "en:Bregu i Diellit"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611652746,
+   "lat": 42.6576816,
+   "lon": 21.1574218,
+   "tags": {
+    "alt_name": "Pejton",
+    "name": "Qyteza Pejton",
+    "name:sr": "Градић Пејтон",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682138,
+   "lat": 42.6560759,
+   "lon": 21.1675288,
+   "tags": {
+    "name": "Aktash",
+    "name:sr": "Акташ",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682139,
+   "lat": 42.6621196,
+   "lon": 21.1743523,
+   "tags": {
+    "alt_name": "Velania",
+    "name": "Velani",
+    "name:sr": "Веланија",
+    "place": "suburb",
+    "wikidata": "Q3555290",
+    "wikimedia_commons": "Category:Velania",
+    "wikipedia": "sq:Velania"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682140,
+   "lat": 42.6677367,
+   "lon": 21.1940755,
+   "tags": {
+    "name": "Sofali",
+    "name:sq": "Sofali",
+    "name:sr": "Софалија",
+    "name:sr-Latn": "Sofalija",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682141,
+   "lat": 42.6682106,
+   "lon": 21.1606227,
+   "tags": {
+    "name": "Tophane",
+    "name:sr": "Топана",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682142,
+   "lat": 42.6650894,
+   "lon": 21.1596985,
+   "tags": {
+    "name": "Qafa",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682143,
+   "lat": 42.6603626,
+   "lon": 21.1606442,
+   "tags": {
+    "name": "Qendra",
+    "name:de": "Zentrum",
+    "name:en": "City Center",
+    "name:sq": "Qendra",
+    "name:sr": "Центар",
+    "name:sr-Latn": "Centar",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682144,
+   "lat": 42.6800567,
+   "lon": 21.166096,
+   "tags": {
+    "name": "Kodra e Trimave",
+    "name:sr": "Врањевац",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3611682146,
+   "lat": 42.6793745,
+   "lon": 21.1765009,
+   "tags": {
+    "name": "Çamëria",
+    "name:sr": "Чамерија",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3626800184,
+   "lat": 42.7359059,
+   "lon": 21.2187888,
+   "tags": {
+    "name": "Siqevë",
+    "name:sq": "Siqevë",
+    "name:sr": "Сићево",
+    "name:sr-Latn": "Sićevo",
+    "place": "village",
+    "wikidata": "Q15714069",
+    "wikipedia": "sq:Siqeva (Prishtinë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3626823044,
+   "lat": 42.70493,
+   "lon": 21.2233407,
+   "tags": {
+    "name": "Makoc",
+    "name:sq": "Makoc",
+    "name:sr": "Маковац",
+    "name:sr-Latn": "Makovac",
+    "place": "village",
+    "wikidata": "Q13042433",
+    "wikimedia_commons": "Category:Makoc",
+    "wikipedia": "en:Makoci, Prishtinë"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3626823045,
+   "lat": 42.7006646,
+   "lon": 21.1908944,
+   "tags": {
+    "name": "Llukar",
+    "name:sq": "Llukar",
+    "name:sr": "Лукаре",
+    "name:sr-Latn": "Lukare",
+    "place": "village",
+    "wikidata": "Q15714145",
+    "wikipedia": "sq:Llukari"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3626823046,
+   "lat": 42.6849504,
+   "lon": 21.1960438,
+   "tags": {
+    "name": "Kolovicë",
+    "name:de": "Kolovicë",
+    "name:sq": "Kolovicë",
+    "name:sr": "Којловица",
+    "name:sr-Latn": "Kojlovica",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3628684005,
+   "lat": 42.7149085,
+   "lon": 21.1675763,
+   "tags": {
+    "name": "Bërnicë e Epërme",
+    "name:de": "Bërnicë e Epërme",
+    "name:en": "Bërnicë e Epërme",
+    "name:sq": "Bërnicë e Epërme",
+    "name:sr": "Горња Брњица",
+    "name:sr-Latn": "Gornja Brnjica",
+    "place": "village",
+    "wikidata": "Q16508177",
+    "wikipedia": "sq:Bërnica e Epërme"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3628684006,
+   "lat": 42.7049916,
+   "lon": 21.134805,
+   "tags": {
+    "name": "Bërnicë e Poshtme - Donja Brnjica",
+    "name:de": "Bërnica e Poshtme",
+    "name:sq": "Bërnicë e Poshtme",
+    "name:sr": "Доња Брњица",
+    "name:sr-Latn": "Donja Brnjica",
+    "place": "village",
+    "wikidata": "Q16507778",
+    "wikipedia": "sq:Bërnica e Poshtme"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3637158121,
+   "lat": 42.6007721,
+   "lon": 21.2187881,
+   "tags": {
+    "alt_name": "Damastion",
+    "name": "Kishnicë - Kišnica",
+    "name:sq": "Kishnicë",
+    "name:sr": "Кишница",
+    "name:sr-Latn": "Kišnica",
+    "place": "village",
+    "population": "700",
+    "wikidata": "Q16084277",
+    "wikipedia": "sq:Kishnica"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3637163254,
+   "lat": 42.6220126,
+   "lon": 21.1496614,
+   "tags": {
+    "alt_name": "Lagjja NIC",
+    "name": "NIC",
+    "place": "quarter"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3637163255,
+   "lat": 42.6260996,
+   "lon": 21.1413572,
+   "tags": {
+    "alt_name": "Lagjja Qëndresa",
+    "name": "Qëndresa",
+    "name:de": "Qëndresa",
+    "name:en": "Qëndresa",
+    "name:sq": "Qëndresa",
+    "name:sr": "Врбовица",
+    "name:sr-Latn": "Vrbovica",
+    "place": "quarter"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3687836549,
+   "lat": 42.6470123,
+   "lon": 21.1225402,
+   "tags": {
+    "name": "Zona Industriale",
+    "name:sq": "Zona Industriale",
+    "name:sr": "Индустријска зона",
+    "name:sr-Latn": "Industrijska zona",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3688569088,
+   "lat": 42.5848329,
+   "lon": 21.1082718,
+   "tags": {
+    "alt_name": "Marigona Residence",
+    "alt_name_1": "Lagjja Marigona",
+    "name": "Marigona",
+    "name:sq": "Marigona",
+    "name:sr": "Маригоне",
+    "name:sr-Latn": "Marigone",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3714192738,
+   "lat": 42.7027464,
+   "lon": 21.2582647,
+   "tags": {
+    "name": "Grashticë",
+    "name:sq": "Grashticë",
+    "name:sr": "Граштица",
+    "name:sr-Latn": "Graštica",
+    "place": "village",
+    "wikidata": "Q16508179",
+    "wikipedia": "en:Grashticë"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3752873239,
+   "lat": 42.6661376,
+   "lon": 21.0295494,
+   "tags": {
+    "name": "Hade",
+    "name:de": "Hade",
+    "name:en": "Hade",
+    "name:sq": "Hade",
+    "name:sr": "Аде",
+    "name:sr-Latn": "Ade",
+    "place": "village",
+    "population": "1000",
+    "wikidata": "Q13566220",
+    "wikipedia": "sq:Hadja"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3829921717,
+   "lat": 42.6336055,
+   "lon": 21.0228008,
+   "tags": {
+    "addr:country": "XK",
+    "name": "Bardh i Madh",
+    "name:de": "Bardh i Madh",
+    "name:en": "Bardh i Madh",
+    "name:sq": "Bardh i Madh",
+    "name:sr": "Велики Белаћевац",
+    "name:sr-Latn": "Veliki Belaćevac",
+    "place": "village",
+    "population": "2750",
+    "postal_code": "12060",
+    "wikidata": "Q11040825",
+    "wikimedia_commons": "Category:Bardh i Madh"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3831095460,
+   "lat": 42.625924,
+   "lon": 21.0580984,
+   "tags": {
+    "name": "Kuzmin",
+    "name:sq": "Kuzmin",
+    "name:sr": "Кузмин",
+    "name:sr-Latn": "Kuzmin",
+    "place": "village",
+    "population": "334",
+    "wikidata": "Q12754304",
+    "wikipedia": "sq:Kuzmini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3831173990,
+   "lat": 42.7226113,
+   "lon": 21.0836125,
+   "tags": {
+    "alt_name": "Azizi",
+    "name": "Milloshevë",
+    "name:sq": "Milloshevë",
+    "name:sr": "Милошево",
+    "name:sr-Latn": "Miloševo",
+    "place": "village",
+    "wikidata": "Q12755459",
+    "wikipedia": "sq:Muzakaj (Kastriot)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3831521559,
+   "lat": 42.6605565,
+   "lon": 21.0826418,
+   "tags": {
+    "alt_name": "Kryshec",
+    "name": "Kryshevc",
+    "name:de": "Kryshevc",
+    "name:en": "Kryshevc",
+    "name:sq": "Kryshevc",
+    "name:sr": "Крушевац",
+    "name:sr-Latn": "Kruševac",
+    "place": "village",
+    "wikidata": "Q12754273",
+    "wikipedia": "sq:Krysheci (Kastriot)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3832651103,
+   "lat": 42.6715437,
+   "lon": 21.0539297,
+   "tags": {
+    "alt_name": "Caravodicë;Caravadicë",
+    "name": "Caravadicë - Crkvena Vodica",
+    "name:sq": "Palaj",
+    "name:sr": "Црквена Водица",
+    "name:sr-Latn": "Crkvena Vodica",
+    "place": "village",
+    "wikidata": "Q13043885",
+    "wikipedia": "sq:Caravodica"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3832651104,
+   "lat": 42.6844976,
+   "lon": 21.031188,
+   "tags": {
+    "name": "Leshkoshiq",
+    "name:sq": "Leshkoshiq",
+    "name:sr": "Лесковчић",
+    "name:sr-Latn": "Leskovčić",
+    "place": "village",
+    "wikidata": "Q12754523",
+    "wikipedia": "sq:Leshkoshiqi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3833110493,
+   "lat": 42.7233604,
+   "lon": 21.1048919,
+   "tags": {
+    "name": "Bakshi",
+    "name:sq": "Bakshi",
+    "name:sr": "Бакшија",
+    "name:sr-Latn": "Bakšija",
+    "place": "village",
+    "wikidata": "Q12748656",
+    "wikipedia": "sq:Bakshia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3833110494,
+   "lat": 42.7278292,
+   "lon": 21.095531,
+   "tags": {
+    "alt_name": "Gjergjaj",
+    "name": "Raskovë",
+    "name:sq": "Raskovë",
+    "name:sr": "Рашково",
+    "name:sr-Latn": "Raškovo",
+    "place": "village",
+    "wikidata": "Q12758190",
+    "wikipedia": "sq:Balshaj"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3833116671,
+   "lat": 42.7410441,
+   "lon": 21.1220899,
+   "tags": {
+    "name": "Prugoc",
+    "name:sq": "Prugoc",
+    "name:sr": "Пруговац",
+    "name:sr-Latn": "Prugovac",
+    "place": "village",
+    "wikidata": "Q15714071",
+    "wikipedia": "en:Prugoc"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3833118194,
+   "lat": 42.7394265,
+   "lon": 21.143217,
+   "tags": {
+    "name": "Lebanë",
+    "name:sq": "Lebanë",
+    "name:sr": "Лебане",
+    "name:sr-Latn": "Lebane",
+    "place": "village",
+    "wikidata": "Q15714147",
+    "wikipedia": "sq:Lebana (Prishtinë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3833119906,
+   "lat": 42.7307839,
+   "lon": 21.1455421,
+   "tags": {
+    "name": "Trudë",
+    "name:sq": "Trudë",
+    "name:sr": "Трудна",
+    "name:sr-Latn": "Trudna",
+    "place": "village",
+    "wikidata": "Q15714062",
+    "wikipedia": "sq:Truda"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3843414070,
+   "lat": 42.620842,
+   "lon": 21.181556,
+   "tags": {
+    "alt_name": "Hajvalia",
+    "name": "Hajvali",
+    "name:sq": "Hajvali",
+    "name:sr": "Ајвалија",
+    "name:sr-Latn": "Ajvalija",
+    "place": "village",
+    "population": "7702",
+    "population:date": "2024",
+    "postal_code": "10510",
+    "source:population": "municipality of Prishtina",
+    "wikidata": "Q13415313",
+    "wikipedia": "sq:Hajvalia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3857477605,
+   "lat": 42.6412633,
+   "lon": 21.0606593,
+   "tags": {
+    "ele": "527",
+    "name": "Lismir",
+    "name:en": "Lismir",
+    "name:sq": "Lismir",
+    "name:sr": "Добри Дуб (Косово Поље)",
+    "name:sr-Latn": "Dobri Dub (Kosovo Polje)",
+    "place": "village",
+    "population": "758",
+    "wikidata": "Q12750965",
+    "wikipedia": "de:Lismir"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3859610457,
+   "lat": 42.7419652,
+   "lon": 21.0714161,
+   "tags": {
+    "name": "Babimoc - Babin Most",
+    "name:sq": "Babimoc",
+    "name:sr": "Бабин Мост",
+    "name:sr-Latn": "Babin Most",
+    "place": "village",
+    "wikidata": "Q13037299",
+    "wikipedia": "sq:Babimoci"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3870859067,
+   "lat": 42.7441531,
+   "lon": 21.0567952,
+   "tags": {
+    "name": "Gracë - Grace",
+    "name:sq": "Gracë",
+    "name:sr": "Граце",
+    "name:sr-Latn": "Grace",
+    "note": "Albanian majority and Serbian minority village",
+    "place": "village",
+    "wikidata": "Q16508194",
+    "wikipedia": "sq:Graca (Vushtrri)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3904701994,
+   "lat": 42.6223974,
+   "lon": 21.1098326,
+   "tags": {
+    "alt_name": "Lagjja Bergen",
+    "name": "Bergen",
+    "name:sq": "Bergen",
+    "name:sr": "Бергени",
+    "name:sr-Latn": "Bergeni",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3904711482,
+   "lat": 42.6211928,
+   "lon": 21.029873,
+   "tags": {
+    "alt_name": "Mesbardh",
+    "name": "Pomazotin",
+    "name:de": "Pomazotin",
+    "name:en": "Pomazotin",
+    "name:sq": "Pomazotin",
+    "name:sr": "Помазатин",
+    "name:sr-Latn": "Pomazatin",
+    "place": "village",
+    "population": "748",
+    "wikidata": "Q3304936",
+    "wikipedia": "sq:Pomozotini"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3905206877,
+   "lat": 42.6556171,
+   "lon": 21.1271048,
+   "tags": {
+    "name": "Përroi i Njelmët",
+    "name:sq": "Përroi i Njelmët",
+    "name:sr": "Куптин",
+    "name:sr-Latn": "Kuptin",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3905220357,
+   "lat": 42.6713335,
+   "lon": 21.1244699,
+   "tags": {
+    "alt_name": "Orlloviq",
+    "name": "Shkabaj",
+    "name:de": "Shkabaj",
+    "name:en": "Shkabaj",
+    "name:sq": "Shkabaj",
+    "name:sr": "Орловић",
+    "name:sr-Latn": "Orlović",
+    "place": "village",
+    "wikidata": "Q15714120",
+    "wikipedia": "sq:Shkabaj"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069819373,
+   "lat": 42.6572114,
+   "lon": 21.2852995,
+   "tags": {
+    "name": "Mramor",
+    "name:sq": "Mramor",
+    "name:sr": "Мрамор",
+    "name:sr-Latn": "Mramor",
+    "place": "village",
+    "wikidata": "Q15714126",
+    "wikipedia": "sq:Mramori"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069819374,
+   "lat": 42.6409182,
+   "lon": 21.3095957,
+   "tags": {
+    "name": "Busi",
+    "name:de": "Busi",
+    "name:en": "Busi",
+    "name:sq": "Busi",
+    "name:sr": "Бусиње",
+    "name:sr-Latn": "Businje",
+    "place": "village",
+    "wikidata": "Q16304725",
+    "wikipedia": "sq:Busia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069826829,
+   "lat": 42.6434469,
+   "lon": 21.1904432,
+   "tags": {
+    "name": "Matiqan",
+    "name:de": "Matiqan",
+    "name:en": "Matiqan",
+    "name:sq": "Matiqan",
+    "name:sr": "Матичане",
+    "name:sr-Latn": "Matičane",
+    "place": "village",
+    "wikidata": "Q15714134",
+    "wikipedia": "en:Matiçan"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069826831,
+   "lat": 42.6424368,
+   "lon": 21.2084676,
+   "tags": {
+    "name": "Zllatar",
+    "name:sq": "Zllatar",
+    "name:sr": "Златаре",
+    "name:sr-Latn": "Zlatare",
+    "place": "village",
+    "wikidata": "Q16511798",
+    "wikipedia": "sq:Zllatari (Prishtinë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4081920162,
+   "lat": 42.7538518,
+   "lon": 21.1460614,
+   "tags": {
+    "name": "Besi",
+    "name:sq": "Besi",
+    "name:sr": "Бесиње",
+    "name:sr-Latn": "Besinje",
+    "place": "village",
+    "wikidata": "Q16304283",
+    "wikipedia": "sq:Besia"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4081920163,
+   "lat": 42.7551373,
+   "lon": 21.1215401,
+   "tags": {
+    "name": "Barilevë",
+    "name:sq": "Barilevë",
+    "name:sr": "Бариљево",
+    "name:sr-Latn": "Bariljevo",
+    "place": "village",
+    "wikidata": "Q16304130",
+    "wikipedia": "sq:Barileva"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4081920164,
+   "lat": 42.7685461,
+   "lon": 21.1501633,
+   "tags": {
+    "name": "Vranidoll",
+    "name:sq": "Vranidoll",
+    "name:sr": "Врани До",
+    "name:sr-Latn": "Vrani Do",
+    "place": "village",
+    "wikidata": "Q4845471",
+    "wikipedia": "en:Vranidoll"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4089097360,
+   "lat": 42.7095528,
+   "lon": 21.1978305,
+   "tags": {
+    "name": "Mahalla e Rexheviteve",
+    "name:sq": "Mahalla e Rexheviteve",
+    "name:sr": "Реџевић",
+    "name:sr-Latn": "Redžević",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4089097361,
+   "lat": 42.7071066,
+   "lon": 21.2165882,
+   "tags": {
+    "name": "Mahalla e Dikeviteve",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4089097362,
+   "lat": 42.7084765,
+   "lon": 21.2172455,
+   "tags": {
+    "name": "Mahalla e Neleviteve",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4089097363,
+   "lat": 42.708944,
+   "lon": 21.2062093,
+   "tags": {
+    "name": "Mahalla e Musleviteve",
+    "name:sq": "Mahalla e Musleviteve",
+    "name:sr": "Музлевић",
+    "name:sr-Latn": "Muzlević",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4135327459,
+   "lat": 42.6681631,
+   "lon": 21.1784512,
+   "tags": {
+    "name": "Taslixhe",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4159057789,
+   "lat": 42.6316897,
+   "lon": 21.1537286,
+   "tags": {
+    "name": "Veternik",
+    "name:sq": "Veternik",
+    "name:sr": "Ветерник",
+    "name:sr-Latn": "Veternik",
+    "place": "quarter"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4402527846,
+   "lat": 42.67977,
+   "lon": 21.1263485,
+   "tags": {
+    "name": "Hade e Re",
+    "name:de": "Hade e Re",
+    "name:en": "Hade e Re",
+    "name:fr": "Hade e Re",
+    "name:sq": "Hade e Re",
+    "name:sr": "Нове Аде",
+    "name:sr-Latn": "Nove Ade",
+    "place": "village",
+    "population": "100"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4421954891,
+   "lat": 42.6673848,
+   "lon": 21.1639111,
+   "tags": {
+    "amenity": "place_of_worship",
+    "name": "Xhamia e Osmonit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4422008289,
+   "lat": 42.6648382,
+   "lon": 21.1698452,
+   "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Xhamia Alaudin",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4422022689,
+   "lat": 42.6683082,
+   "lon": 21.169555,
+   "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Xhamia Buzagi",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4537547192,
+   "lat": 42.7073169,
+   "lon": 21.1059396,
+   "tags": {
+    "name": "Llazarevë",
+    "name:de": "Llazarevë",
+    "name:en": "Llazarevë",
+    "name:sq": "Llazarevë",
+    "name:sr": "Лазарево",
+    "name:sr-Latn": "Lazarevo",
+    "place": "village",
+    "wikidata": "Q13042165",
+    "wikipedia": "sq:Llazareva"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4543903712,
+   "lat": 42.6297843,
+   "lon": 21.0935396,
+   "tags": {
+    "name": "Bresje",
+    "name:de": "Bresje",
+    "name:en": "Bresje",
+    "name:sq": "Bresje",
+    "name:sr": "Бресје",
+    "name:sr-Latn": "Bresje",
+    "place": "suburb",
+    "population": "5596",
+    "wikidata": "Q11056380",
+    "wikipedia": "en:Bresje, Kosovo Polje"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4666188964,
+   "lat": 42.6364891,
+   "lon": 21.0826033,
+   "tags": {
+    "name": "Lagjja e Kelmendëve",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4682068570,
+   "lat": 42.7046326,
+   "lon": 21.1643388,
+   "tags": {
+    "alt_name": "Sinidol",
+    "name": "Sinidoll",
+    "name:sq": "Sinidoll",
+    "name:sr": "Сињи дол",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4682132723,
+   "lat": 42.6221823,
+   "lon": 21.1626327,
+   "tags": {
+    "name": "Lagjja 038",
+    "place": "quarter",
+    "short_name": "038"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4702202524,
+   "lat": 42.7672207,
+   "lon": 21.1985602,
+   "tags": {
+    "name": "Rimanishtë",
+    "name:sq": "Rimanishtë",
+    "name:sr": "Рманиште",
+    "name:sr-Latn": "Rmanište",
+    "place": "village",
+    "wikidata": "Q12758334",
+    "wikipedia": "sq:Rimanishti"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4702202525,
+   "lat": 42.7278872,
+   "lon": 21.2550631,
+   "tags": {
+    "name": "Radashec",
+    "name:sq": "Radashec",
+    "name:sr": "Радошевац",
+    "name:sr-Latn": "Radoševac",
+    "place": "village",
+    "wikidata": "Q15714070",
+    "wikipedia": "sq:Radasheci"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715083909,
+   "lat": 42.6701272,
+   "lon": 21.1712991,
+   "tags": {
+    "name": "Gjinaj",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715087983,
+   "lat": 42.6763055,
+   "lon": 21.1822829,
+   "tags": {
+    "name": "Vreshta",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715090466,
+   "lat": 42.6842495,
+   "lon": 21.1566316,
+   "tags": {
+    "name": "Besiana",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4716805548,
+   "lat": 42.6434425,
+   "lon": 21.0853292,
+   "tags": {
+    "alt": "Nakarada",
+    "name": "Nakaradë",
+    "name:de": "Nakaradë",
+    "name:en": "Nakaradë",
+    "name:sq": "Nakaradë",
+    "name:sr": "Накараде",
+    "name:sr-Latn": "Nakarade",
+    "place": "suburb",
+    "population": "1506",
+    "wikidata": "Q12755963",
+    "wikipedia": "sq:Nakarada (Fushë Kosovë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4720862217,
+   "lat": 42.6559602,
+   "lon": 21.1517078,
+   "tags": {
+    "name": "Lakrishtë",
+    "name:sr": "Лакриште",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4786943191,
+   "lat": 42.6341722,
+   "lon": 21.2585196,
+   "tags": {
+    "name": "Novosellë",
+    "name:de": "Novosellë",
+    "name:en": "Novosellë",
+    "name:sq": "Novosellë",
+    "name:sr": "Ново Село",
+    "name:sr-Latn": "Novo Selo",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4802457525,
+   "lat": 42.6628076,
+   "lon": 21.0834698,
+   "tags": {
+    "name": "Dardhishtë",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4811370964,
+   "lat": 42.6539285,
+   "lon": 21.165509,
+   "tags": {
+    "name": "Lagjja e Studentëve",
+    "name:sr": "Студентски град",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4864602372,
+   "lat": 42.6665647,
+   "lon": 21.1713406,
+   "tags": {
+    "name": "Vëllusha",
+    "name:sr": "Велуша",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4864602631,
+   "lat": 42.6710734,
+   "lon": 21.1655417,
+   "tags": {
+    "name": "Medresa",
+    "name:sr": "Медреса",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4864604388,
+   "lat": 42.6713028,
+   "lon": 21.1802115,
+   "tags": {
+    "name": "Normalës",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4864604805,
+   "lat": 42.6707678,
+   "lon": 21.1866485,
+   "tags": {
+    "name": "Bledi",
+    "name:sq": "Bledi",
+    "name:sr": "Ново Село",
+    "name:sr-Latn": "Novo Selo",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4864605728,
+   "lat": 42.6587734,
+   "lon": 21.1700857,
+   "tags": {
+    "name": "Mahalla e Muhaxherëve",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4908057723,
+   "lat": 42.6436978,
+   "lon": 21.16735,
+   "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Xhamia",
+    "name:en": "Xhamia Bedri A. Kamberi",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4938978093,
+   "lat": 42.5971687,
+   "lon": 21.2866675,
+   "tags": {
+    "name": "Hanroc",
+    "name:de": "Hanroc",
+    "name:en": "Hanroc",
+    "name:sq": "Hanroc",
+    "name:sr": "Андровац",
+    "name:sr-Latn": "Androvac",
+    "place": "village",
+    "wikidata": "Q12748369",
+    "wikipedia": "sq:Hanroc"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4995124745,
+   "lat": 42.6056827,
+   "lon": 21.25321,
+   "tags": {
+    "name": "Okosnicë",
+    "name:hr": "Okosnica",
+    "name:sq": "Okosnicë",
+    "name:sr": "Окосница",
+    "name:sr-Latn": "Okosnica",
+    "place": "village",
+    "wikidata": "Q16509889",
+    "wikipedia": "sq:Okosnica"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4995139003,
+   "lat": 42.5868088,
+   "lon": 21.2638769,
+   "tags": {
+    "name": "Shisharkë",
+    "name:hr": "Šišarka",
+    "name:sq": "Shisharkë",
+    "name:sr": "Шишарка",
+    "name:sr-Latn": "Šišarka",
+    "place": "village",
+    "wikidata": "Q25570972",
+    "wikipedia": "sq:Shisharka"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4995152047,
+   "lat": 42.6669182,
+   "lon": 21.0499717,
+   "tags": {
+    "name": "Minjerë e Kosovës / Rudnik",
+    "name:sq": "Minjerë e Kosovës / Rudnik",
+    "name:sr": "Рудник",
+    "name:sr-Latn": "Rudnik",
+    "place": "hamlet",
+    "wikidata": "Q12758416",
+    "wikipedia": "sq:Miniera e Kosovës"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4995158172,
+   "lat": 42.7422337,
+   "lon": 21.1069404,
+   "tags": {
+    "name": "Drenoc",
+    "name:sq": "Drenoc",
+    "name:sr": "Дреновац",
+    "name:sr-Latn": "Drenovac",
+    "place": "village",
+    "wikidata": "Q16507781",
+    "wikipedia": "en:Drenoc"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5028156219,
+   "lat": 42.6291461,
+   "lon": 21.078436,
+   "tags": {
+    "name": "Lagjja 028",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5149040221,
+   "lat": 42.6887059,
+   "lon": 21.2243863,
+   "tags": {
+    "alt_name": "Butovc",
+    "alt_name_1": "Butofc",
+    "name": "Butoc",
+    "name:sq": "Butoc",
+    "name:sr": "Бутовац",
+    "name:sr-Latn": "Butovac",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5228579288,
+   "lat": 42.666655,
+   "lon": 21.1660437,
+   "tags": {
+    "alt_name": "Qyteti i Vjetër",
+    "name": "Qendra Historike",
+    "name:de": "Altstadt",
+    "name:en": "Old Town",
+    "name:sr": "Стари град",
+    "place": "suburb",
+    "tourism": "attraction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5284631579,
+   "lat": 42.6378964,
+   "lon": 21.1679302,
+   "tags": {
+    "name": "Prishtina e Re",
+    "name:de": "Prishtina e Re",
+    "name:en": "Prishtina e Re",
+    "name:sq": "Prishtina e Re",
+    "name:sr": "Нова Приштина",
+    "name:sr-Latn": "Nova Priština",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5332665416,
+   "lat": 42.6972881,
+   "lon": 21.013844,
+   "tags": {
+    "name": "Curillë",
+    "name:sq": "Curillë",
+    "name:sr": "Чурило",
+    "name:sr-Latn": "Čurilo",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5337387203,
+   "lat": 42.649748,
+   "lon": 21.0824058,
+   "tags": {
+    "name": "Novosellë",
+    "name:sq": "Novosellë",
+    "name:sr": "Ново Село",
+    "name:sr-Latn": "Novo Selo",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5337406354,
+   "lat": 42.6605476,
+   "lon": 21.0901948,
+   "tags": {
+    "name": "Mërlak",
+    "name:sq": "Mërlak",
+    "name:sr": "Мрљак",
+    "name:sr-Latn": "Mrljak",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5387000640,
+   "lat": 42.7029663,
+   "lon": 21.0302365,
+   "tags": {
+    "name": "Hamidi",
+    "name:sq": "Hamidi",
+    "name:sr": "Хамдија",
+    "name:sr-Latn": "Hamdija",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5438334874,
+   "lat": 42.6277151,
+   "lon": 21.1497689,
+   "tags": {
+    "name": "Çagllavicë (Prishtinë)",
+    "name:sq": "Çagllavicë (Prishtinë)",
+    "name:sr": "Чаглавица (Приштина)",
+    "name:sr-Latn": "Čaglavica (Priština)",
+    "place": "village",
+    "population": "4233",
+    "wikidata": "Q8079664",
+    "wikimedia_commons": "Category:Čaglavica",
+    "wikipedia": "sq:Çagllavica (Graçanicë/Prishtinë)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5438339900,
+   "lat": 42.6174282,
+   "lon": 21.1489188,
+   "tags": {
+    "name": "Čaglavica (Gračanica)",
+    "name:sq": "Çagllavicë (Graçanicë)",
+    "name:sr": "Чаглавица (Грачаница)",
+    "name:sr-Latn": "Čaglavica (Gračanica)",
+    "place": "village",
+    "population": "723",
+    "wikidata": "Q8079664",
+    "wikimedia_commons": "Category:Čaglavica",
+    "wikipedia": "sr:Чаглавица"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5534497138,
+   "lat": 42.7202997,
+   "lon": 21.073761,
+   "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5552502541,
+   "lat": 42.6465878,
+   "lon": 21.1796654,
+   "tags": {
+    "name": "Mati 1",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5651527821,
+   "lat": 42.6711985,
+   "lon": 21.1686266,
+   "tags": {
+    "amenity": "place_of_worship",
+    "name": "Xhamia Jusuf Çelebiu",
+    "name:en": "Xhamia Jusuf Çelebiu",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5812231795,
+   "lat": 42.6091117,
+   "lon": 21.1781124,
+   "tags": {
+    "name": "Ulpiana e Re",
+    "name:sq": "Ulpiana e Re",
+    "name:sr": "Нова Улпијана",
+    "name:sr-Latn": "Nova Ulpijana",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5865369008,
+   "lat": 42.584768,
+   "lon": 21.1085042,
+   "tags": {
+    "name": "Marigona",
+    "name:de": "Marigona",
+    "name:en": "Marigona",
+    "name:sq": "Marigona",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6014948108,
+   "lat": 42.6683018,
+   "lon": 21.1609149,
+   "tags": {
+    "addr:city": "Prishtinë",
+    "addr:postcode": "10000",
+    "addr:street": "Murat Mehmeti",
+    "amenity": "place_of_worship",
+    "name": "Xhamia e Tophanes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6022902531,
+   "lat": 42.6410706,
+   "lon": 21.1002543,
+   "tags": {
+    "alt_name": "Lagjja Dardania",
+    "name": "Dardani",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6022902533,
+   "lat": 42.634644,
+   "lon": 21.1048623,
+   "tags": {
+    "name": "Lagjja e Re",
+    "name:sq": "Lagjja e Re",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6022902534,
+   "lat": 42.6373809,
+   "lon": 21.0822245,
+   "tags": {
+    "alt_name": "Lagjja Kolonia",
+    "name": "Kolonia",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6022902535,
+   "lat": 42.6406671,
+   "lon": 21.1059808,
+   "tags": {
+    "alt_name": "Lagjja Apollonia",
+    "name": "Apolloni",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6024784416,
+   "lat": 42.5614836,
+   "lon": 21.2268003,
+   "tags": {
+    "name": "Metallaci",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6024784417,
+   "lat": 42.5762703,
+   "lon": 21.2458393,
+   "tags": {
+    "name": "Viroci",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6024784418,
+   "lat": 42.5652194,
+   "lon": 21.2402681,
+   "tags": {
+    "name": "Mulliri",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6024787312,
+   "lat": 42.5738483,
+   "lon": 21.2470526,
+   "tags": {
+    "name": "Çarshia",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6024844789,
+   "lat": 42.5700868,
+   "lon": 21.2459347,
+   "tags": {
+    "name": "Saraj",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7188604409,
+   "lat": 42.6434996,
+   "lon": 21.103632,
+   "tags": {
+    "name": "Molla e Kuqe",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7543814327,
+   "lat": 42.6850236,
+   "lon": 21.1776596,
+   "tags": {
+    "name": "Fusha e Pajtimit",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7619564603,
+   "lat": 42.6623452,
+   "lon": 21.1666427,
+   "tags": {
+    "name": "Dodona",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7737158731,
+   "lat": 42.6620694,
+   "lon": 21.129914,
+   "tags": {
+    "name": "Zona Ekonomike",
+    "name:sr": "Економска зона",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8245226252,
+   "lat": 42.7065119,
+   "lon": 21.2128487,
+   "tags": {
+    "name": "Mahalla Hamzaj",
+    "name:sq": "Mahalla Hamzovitët",
+    "place": "neighbourhood",
+    "population": "500"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8956578714,
+   "lat": 42.6453086,
+   "lon": 21.1073262,
+   "tags": {
+    "name": "Lagjja Eliza",
+    "place": "quarter"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8976301484,
+   "lat": 42.6461091,
+   "lon": 21.1078832,
+   "tags": {
+    "name": "Britanica Home",
+    "place": "quarter"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9994318577,
+   "lat": 42.6128607,
+   "lon": 21.2985796,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9994434497,
+   "lat": 42.6224731,
+   "lon": 21.3128436,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9994468807,
+   "lat": 42.6305804,
+   "lon": 21.3024795,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9994468808,
+   "lat": 42.62719,
+   "lon": 21.3044,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9994474533,
+   "lat": 42.6419856,
+   "lon": 21.3204503,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9994474564,
+   "lat": 42.6491196,
+   "lon": 21.3061595,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10037897598,
+   "lat": 42.712722,
+   "lon": 21.2533522,
+   "tags": {
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10228188684,
+   "lat": 42.6079411,
+   "lon": 21.1437517,
+   "tags": {
+    "name": "Lagjja Jone",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12475766706,
+   "lat": 42.6709235,
+   "lon": 21.1616024,
+   "tags": {
+    "name": "Xhamia e Llapit",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13147502300,
+   "lat": 42.6941928,
+   "lon": 21.2634233,
+   "tags": {
+    "name": "Ugrija Mahala",
+    "name:sr": "Угрија Махала",
+    "name:sr-Latn": "Ugrija Mahala",
+    "place": "hamlet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13330229481,
+   "lat": 42.6442898,
+   "lon": 21.1614812,
+   "tags": {
+    "name": "Lagjja e Spitalit",
+    "place": "suburb"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13429137828,
+   "lat": 42.6598693,
+   "lon": 21.0909511,
+   "tags": {
+    "name": "Lagjja Ardhmëria",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13429137873,
+   "lat": 42.6307716,
+   "lon": 21.1380046,
+   "tags": {
+    "name": "Qëndresa e Re",
+    "place": "neighbourhood"
+   }
+  },
+  {
+   "type": "way",
+   "id": 216105880,
+   "center": {
+    "lat": 42.6415716,
+    "lon": 21.1315545
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 230810250,
+   "center": {
+    "lat": 42.6566919,
+    "lon": 21.1877068
+   },
+   "tags": {
+    "addr:city": "Prishtinë",
+    "addr:postcode": "10000",
+    "addr:street": "Isa Kastrati",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2025-01-22",
+    "denomination": "sunni",
+    "imam": "Fadil Musliu",
+    "name": "Xhamia Mati 1",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 240243385,
+   "center": {
+    "lat": 42.6455109,
+    "lon": 21.1921618
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia e Matit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 281552427,
+   "center": {
+    "lat": 42.6634849,
+    "lon": 21.1662557
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia 4 Llullat",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 380558378,
+   "center": {
+    "lat": 42.665508,
+    "lon": 21.1654505
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia e Çarshisë",
+    "name:en": "Çarshi Mosque",
+    "opening_hours": "24/7",
+    "religion": "muslim",
+    "service_times": "Mo-Su",
+    "tourism": "attraction",
+    "wheelchair": "no",
+    "wikidata": "Q272635",
+    "wikimedia_commons": "Category:Bazaar Mosque in Pristina",
+    "wikipedia": "en:Çarshi Mosque"
+   }
+  },
+  {
+   "type": "way",
+   "id": 385022379,
+   "center": {
+    "lat": 42.6409166,
+    "lon": 21.0603621
+   },
+   "tags": {
+    "addr:city": "Lismir",
+    "addr:housenumber": "1",
+    "addr:postcode": "12000",
+    "addr:street": "Tërrnava",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia e Lismirit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 387609795,
+   "center": {
+    "lat": 42.6370935,
+    "lon": 21.0907646
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia e Fushë Kosovës",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 389795521,
+   "center": {
+    "lat": 42.6271902,
+    "lon": 21.0812755
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 428466385,
+   "center": {
+    "lat": 42.6660205,
+    "lon": 21.1663836
+   },
+   "tags": {
+    "addr:housenumber": "14",
+    "addr:street": "Ibrahim Lutfiu",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "check_date": "2023-07-28",
+    "denomination": "sunni",
+    "name": "Xhamia e Jashar Pashës",
+    "name:en": "Xhamia Jashar Pasha",
+    "religion": "muslim",
+    "tourism": "attraction",
+    "wheelchair": "no",
+    "wikidata": "Q1254341",
+    "wikimedia_commons": "Category:Jashar Pasha Mosque",
+    "wikipedia": "de:Jashar-Pascha-Moschee",
+    "wikipedia:sq": "Xhamia e Jashar Pashës"
+   }
+  },
+  {
+   "type": "way",
+   "id": 437974316,
+   "center": {
+    "lat": 42.6591423,
+    "lon": 21.1679889
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 457642564,
+   "center": {
+    "lat": 42.7018869,
+    "lon": 21.1044334
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 457642574,
+   "center": {
+    "lat": 42.6850587,
+    "lon": 21.1314467
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 457642575,
+   "center": {
+    "lat": 42.6850957,
+    "lon": 21.1316706
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 460238719,
+   "center": {
+    "lat": 42.6745575,
+    "lon": 21.1488134
+   },
+   "tags": {
+    "addr:street": "Qemajl Stafa",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia Arbëri - Hoxhë Bahtir Majaci",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 466674028,
+   "center": {
+    "lat": 42.7157582,
+    "lon": 21.1488935
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia e Bardhoshit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 488911209,
+   "center": {
+    "lat": 42.6436551,
+    "lon": 21.1529766
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia e Emshirit (Kalabria)",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 495169321,
+   "center": {
+    "lat": 42.7348872,
+    "lon": 21.2095648
+   },
+   "tags": {
+    "addr:city": "Prishtine",
+    "addr:postcode": "10000",
+    "addr:street": "Kuçova",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "muslim",
+    "name": "Xhamia Siqeve",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 501712752,
+   "center": {
+    "lat": 42.70224,
+    "lon": 21.25868
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 506203101,
+   "center": {
+    "lat": 42.6711682,
+    "lon": 21.1616228
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Xhamia e Llapit",
+    "name:en": "Llapi Mosque",
+    "opening_hours": "24/7",
+    "religion": "muslim",
+    "wheelchair": "yes",
+    "wikidata": "Q16361973",
+    "wikimedia_commons": "Category:Ramadanie Mosque",
+    "wikipedia": "en:Llapi Mosque"
+   }
+  },
+  {
+   "type": "way",
+   "id": 506203654,
+   "center": {
+    "lat": 42.6788641,
+    "lon": 21.1661777
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia e Pajtimit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 508680480,
+   "center": {
+    "lat": 42.7002503,
+    "lon": 21.1125533
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 525903102,
+   "center": {
+    "lat": 42.6669855,
+    "lon": 21.1670097
+   },
+   "tags": {
+    "addr:city": "Prishtinë",
+    "addr:postcode": "10000",
+    "addr:street": "Agim Deva",
+    "alt_name:tr": "Fatih Camii;Hünkâr Camii",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Xhamia e Madhe",
+    "name:tr": "Fatih Sultan Mehmed Camii",
+    "note": "Aset i mbrojtur sipas Listës së aseteve të Trashëgimisë Kulturore për Mbrojtje të përherëshme",
+    "religion": "muslim",
+    "wikidata": "Q513756",
+    "wikimedia_commons": "Category:King's Mosque in Pristina",
+    "wikipedia": "sq:Xhamia e Mbretit"
+   }
+  },
+  {
+   "type": "way",
+   "id": 577579809,
+   "center": {
+    "lat": 42.6960509,
+    "lon": 21.0707747
+   },
+   "tags": {
+    "addr:city": "Obiliq",
+    "addr:postcode": "15000",
+    "addr:street": "Mbretëresha Teutë",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia e Hashanëve",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 587126240,
+   "center": {
+    "lat": 42.6656966,
+    "lon": 21.1729391
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia e Pirinazit",
+    "religion": "muslim",
+    "wikidata": "Q27868695",
+    "wikimedia_commons": "Category:Pirinaz Mosque",
+    "wikipedia": "en:Pirinaz Mosque"
+   }
+  },
+  {
+   "type": "way",
+   "id": 616998519,
+   "center": {
+    "lat": 42.6599932,
+    "lon": 21.0837197
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 623828190,
+   "center": {
+    "lat": 42.6768204,
+    "lon": 21.1604951
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Xhamia e Fshatit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 637451899,
+   "center": {
+    "lat": 42.6431322,
+    "lon": 21.0939264
+   },
+   "tags": {
+    "addr:city": "Fushë Kosovë",
+    "addr:postcode": "11000",
+    "addr:street": "Amir Elmazi",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia e Re",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 638230580,
+   "center": {
+    "lat": 42.6825608,
+    "lon": 21.1761768
+   },
+   "tags": {
+    "addr:city": "Prishtinë",
+    "addr:postcode": "10000",
+    "addr:street": "Murat Xhaka",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia te Bunari i Hajratit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 720893392,
+   "center": {
+    "lat": 42.7249018,
+    "lon": 21.0780704
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 790714487,
+   "center": {
+    "lat": 42.6661582,
+    "lon": 21.1921117
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Džamija Sofalija",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 807496416,
+   "center": {
+    "lat": 42.6415082,
+    "lon": 21.2049714
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Xhamia e Zllatarit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 808018239,
+   "center": {
+    "lat": 42.6690063,
+    "lon": 21.1643846
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "name": "Xhamia Hatunije",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 825138235,
+   "center": {
+    "lat": 42.672528,
+    "lon": 21.1865775
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia e Bledit",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 911612958,
+   "center": {
+    "lat": 42.6857942,
+    "lon": 21.0692668
+   },
+   "tags": {
+    "addr:city": "Obiliq",
+    "addr:street": "Dëshmorët e Kombit",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "muslim",
+    "name": "Omer Bin Hatab",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 914141698,
+   "center": {
+    "lat": 42.6898744,
+    "lon": 21.0905413
+   },
+   "tags": {
+    "addr:city": "Mazgit",
+    "addr:street": "15 Prilli",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1022931705,
+   "center": {
+    "lat": 42.707024,
+    "lon": 21.2098517
+   },
+   "tags": {
+    "addr:city": "Prishtune",
+    "addr:postcode": "1000",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia Makovc",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1088815562,
+   "center": {
+    "lat": 42.6330593,
+    "lon": 21.1494128
+   },
+   "tags": {
+    "addr:street": "Zef Jubani",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia në Veternik",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1096108905,
+   "center": {
+    "lat": 42.7038619,
+    "lon": 21.2228088
+   },
+   "tags": {
+    "addr:city": "Makoc",
+    "addr:postcode": "10000",
+    "addr:street": "Gollaku",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Xhamia Makovx",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1096359270,
+   "center": {
+    "lat": 42.643324,
+    "lon": 21.2708469
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1225378005,
+   "center": {
+    "lat": 42.6393643,
+    "lon": 21.1137713
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Xhamia \"Medina\"",
+    "religion": "muslim"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1309096736,
+   "center": {
+    "lat": 42.5850028,
+    "lon": 21.108945
+   },
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+   }
+  }
+ ]
+}

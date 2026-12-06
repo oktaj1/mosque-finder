@@ -5,11 +5,13 @@ import math
 import unittest
 from pathlib import Path
 
-GRAPH = Path(__file__).resolve().parent.parent / "data" / "walk-graph.json"
+DATA = Path(__file__).resolve().parent.parent / "data"
+CITY = "gjilan"
+GRAPH = DATA / CITY / "walk-graph.json"
 
 
-def decode():
-    g = json.loads(GRAPH.read_text(encoding="utf-8"))
+def decode(path=GRAPH):
+    g = json.loads(path.read_text(encoding="utf-8"))
     n = len(g["n"]) // 2
     lat, lon, y, x = [0.0] * n, [0.0] * n, 0, 0
     for i in range(n):
@@ -30,16 +32,20 @@ def decode():
 
 
 class WalkGraphTest(unittest.TestCase):
+    GRAPH = GRAPH
+    BOUNDS = ((42.3, 42.6), (21.3, 21.65))
+
     @classmethod
     def setUpClass(cls):
-        cls.lat, cls.lon, cls.adj = decode()
+        cls.lat, cls.lon, cls.adj = decode(cls.GRAPH)
 
     def test_small_enough_for_phones(self):
-        self.assertLess(GRAPH.stat().st_size, 600 * 1024)
+        self.assertLess(self.GRAPH.stat().st_size, 900 * 1024)
 
     def test_points_are_around_gjilan(self):
-        self.assertTrue(all(42.3 < v < 42.6 for v in self.lat))
-        self.assertTrue(all(21.3 < v < 21.65 for v in self.lon))
+        (la0, la1), (lo0, lo1) = self.BOUNDS
+        self.assertTrue(all(la0 < v < la1 for v in self.lat))
+        self.assertTrue(all(lo0 < v < lo1 for v in self.lon))
 
     def test_network_is_fully_connected(self):
         seen, stack = {0}, [0]
@@ -66,6 +72,11 @@ class WalkGraphTest(unittest.TestCase):
                         heapq.heappush(pq, (d + w, v))
             straight = math.hypot((self.lat[s] - self.lat[t]) * m_lat, (self.lon[s] - self.lon[t]) * m_lon)
             self.assertGreaterEqual(dist[t] + 1e-6, straight)
+
+
+class PrishtinaWalkGraphTest(WalkGraphTest):
+    GRAPH = DATA / "prishtina" / "walk-graph.json"
+    BOUNDS = ((42.5, 42.8), (21.0, 21.35))
 
 
 if __name__ == "__main__":

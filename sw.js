@@ -1,8 +1,8 @@
 /* Mosque Finder offline support: app files are saved on install; map tiles you have viewed are kept (up to 400). */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const APP = 'mf-app-' + VERSION;
 const TILES = 'mf-tiles';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/mosques.json', 'data/walk-graph.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/cities.json', 'data/gjilan/mosques.json', 'data/prishtina/mosques.json', 'data/gjilan/walk-graph.json', 'data/prishtina/walk-graph.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const MAX_TILES = 400;
 
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
@@ -31,8 +31,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/data/mosques.json')) {
-    /* mosque list: fresh copy when online, saved copy when offline */
+  if (url.pathname.endsWith('/mosques.json') || url.pathname.endsWith('/cities.json')) {
+    /* city and mosque lists: fresh copy when online, saved copy when offline */
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(APP).then(c => c.put(req, copy)); return res; }).catch(() => caches.match(req)));
     return;
   }

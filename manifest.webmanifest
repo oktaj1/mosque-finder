@@ -1,7 +1,7 @@
 {
-  "name": "Xhamitë e Gjilanit",
+  "name": "Xhamitë",
   "short_name": "Xhamitë",
-  "description": "Gjej xhaminë më të afërt në Gjilan. Find the nearest mosque in Gjilan, Kosovo.",
+  "description": "Gjej xhaminë më të afërt në Gjilan dhe Prishtinë. Find the nearest mosque in Gjilan and Prishtina, Kosovo.",
   "lang": "sq",
   "start_url": "./",
   "scope": "./",
