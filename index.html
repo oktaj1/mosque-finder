@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xhamitë e Gjilanit</title>
+<meta name="description" content="Gjej xhaminë më të afërt në Gjilan. Find the nearest mosque in Gjilan, Kosovo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Xhamitë">
+<meta name="theme-color" content="#0b6b4f">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+/* VOICE everyday tool: calm, respectful, quick to use outdoors
+   IDEA a town map where every mosque is a pin and the nearest one lights up
+   PICTURE the live map, full screen, with your position and the mosque pins
+   COLOUR deep green for mosques and actions, gold ring for the nearest, white or night panels
+   TYPE system font stack (full Albanian ë ç support, instant load)
+   LAYOUT phone: map with a bottom sheet; desktop: list on the left, map on the right */
+:root{--green:#0b6b4f;--green-ink:#ffffff;--green-soft:#e3f1ec;--gold:#c99a2e;--gold-ink:#7d5a0c;--you:#2f7fe0;--bg:#ffffff;--panel:#ffffff;--ink:#10231c;--muted:#52665e;--line:#dbe5e0;--danger:#b4321f;--shadow:rgba(16,35,28,.16);--radius:16px;--space:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--green:#2fae84;--green-ink:#06231a;--green-soft:#123a2e;--gold:#e0b44a;--gold-ink:#e0b44a;--you:#5aa2ff;--bg:#0d1714;--panel:#13201c;--ink:#e8f2ee;--muted:#9fb5ad;--line:#25352f;--danger:#ff7a66;--shadow:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--green:#2fae84;--green-ink:#06231a;--green-soft:#123a2e;--gold:#e0b44a;--gold-ink:#e0b44a;--you:#5aa2ff;--bg:#0d1714;--panel:#13201c;--ink:#e8f2ee;--muted:#9fb5ad;--line:#25352f;--danger:#ff7a66;--shadow:rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+#map{position:fixed;inset:0;background:var(--line)}
+.bar{position:fixed;z-index:1001;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.brand,.lang{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:999px;box-shadow:0 2px 10px var(--shadow)}
+.brand{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px;flex:none}
+.lang{appearance:none;border:0;font:inherit;font-weight:700;font-size:14px;min-width:44px;min-height:40px;padding:0 12px;cursor:pointer}
+.lang:focus-visible,.cta:focus-visible,.btn:focus-visible,.row:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.sheet{position:fixed;z-index:1000;left:0;right:0;bottom:0;max-height:52svh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-radius:20px 20px 0 0;box-shadow:0 -4px 24px var(--shadow);padding:10px max(var(--space),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + var(--space)) max(var(--space),env(safe-area-inset-left,0px))}
+.grip{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.cta{appearance:none;border:0;width:100%;min-height:52px;border-radius:14px;background:var(--green);color:var(--green-ink);font:inherit;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform 150ms ease,opacity 150ms ease}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{opacity:.65;cursor:default}
+.cta svg{width:22px;height:22px}
+.msg{margin:10px 2px 0;font-size:15px;color:var(--muted);min-height:0}
+.msg:empty{display:none}
+.msg.bad{color:var(--danger)}
+.card{margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.card.near{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--gold-ink);margin-bottom:2px}
+.card h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.meta{margin:4px 0 0;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:2px 0 0}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.btn svg{width:18px;height:18px}
+h2{font-size:15px;font-weight:700;color:var(--muted);margin:20px 2px 6px}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.row:hover{background:var(--green-soft)}
+.row .dot{width:28px;height:28px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center}
+.row .dot svg{width:16px;height:16px}
+.row .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .pl{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.row .km{font-variant-numeric:tabular-nums;text-align:right;font-size:14px;color:var(--muted);white-space:nowrap}
+.row.sel{background:var(--green-soft)}
+.foot{font-size:13px;color:var(--muted);margin:16px 2px 0}
+.foot a{color:inherit}
+.skel{height:52px;border-radius:8px;background:var(--line);margin:6px 0;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+/* map pins */
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--green);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center}
+.pin svg{transform:rotate(45deg);width:18px;height:18px}
+.pin.near{background:var(--gold);width:42px;height:42px}
+.pin.near svg{width:22px;height:22px}
+.pin.sel{outline:3px solid var(--you);outline-offset:2px}
+.you{width:18px;height:18px;border-radius:50%;background:var(--you);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--you) 30%,transparent)}
+.leaflet-top.leaflet-right{top:calc(env(safe-area-inset-top,0px) + 64px)}
+.leaflet-container{font:inherit}
+@media (min-width:900px){
+  .sheet{top:0;right:auto;width:400px;max-height:none;border-radius:0;padding-top:calc(env(safe-area-inset-top,0px) + 76px);box-shadow:4px 0 24px var(--shadow)}
+  .grip{display:none}
+  .bar{right:auto;width:376px}
+}
+@media (prefers-reduced-motion:reduce){.cta,.skel{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Harta e xhamive"></div>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-.6 1.6-3.6 2.7-4.6 5.4C6.6 10.6 7.6 12 7.6 12h8.8s1-1.4.2-3.6C15.6 5.7 12.6 4.6 12 3z" fill="var(--green)"/><path d="M5 12h14v9H5zM19.5 7v14M4.5 7v14" stroke="var(--green)" stroke-width="1.8" fill="none"/><path d="M10 21v-4a2 2 0 0 1 4 0v4" fill="var(--green)"/></svg><span data-t="title">Xhamitë e Gjilanit</span></div>
+  <button type="button" class="lang" id="langBtn" aria-label="Switch to English">EN</button>
+</header>
+<section class="sheet" id="sheet" aria-labelledby="listTitle">
+  <div class="grip" aria-hidden="true"></div>
+  <button type="button" class="cta" id="findBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="findLabel" data-t="find">Gjej xhaminë më të afërt</span></button>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <div class="card" id="card" hidden>
+    <span class="tag" id="cardTag"></span>
+    <h3 id="cardName"></h3>
+    <p class="meta" id="cardMeta"></p>
+    <p class="note" id="cardNote"></p>
+    <div class="actions">
+      <a class="btn primary" id="dirBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13v-2h5m-2-2l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="directions">Udhëzime</span></a>
+      <a class="btn" id="appleBtn" href="#" target="_blank" rel="noopener" hidden>Apple Maps</a>
+      <button type="button" class="btn" id="showBtn" data-t="show">Shfaq në hartë</button>
+    </div>
+  </div>
+  <h2 id="listTitle"></h2>
+  <ol class="list" id="list"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ol>
+  <p class="foot"><span data-t="data">Të dhënat e hartës:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+</section>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const CENTER = [42.4635, 21.4694];
+const FAR_KM = 25;
+const MOSQUE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-.6 1.6-3.6 2.7-4.6 5.4C6.6 10.6 7.6 12 7.6 12h8.8s1-1.4.2-3.6C15.6 5.7 12.6 4.6 12 3z" fill="#fff"/><path d="M5 12.5h14V21H5z" fill="#fff"/><path d="M19.6 7.5V21M4.4 7.5V21" stroke="#fff" stroke-width="1.6"/></svg>';
+const DOT_SVG = MOSQUE_SVG.replaceAll('#fff', 'currentColor');
+
+const T = {
+  sq: { title: 'Xhamitë e Gjilanit', find: 'Gjej xhaminë më të afërt', locating: 'Duke gjetur vendndodhjen…', again: 'Gjej sërish', nearest: 'Më e afërta', selected: 'Xhamia e zgjedhur', walk: m => 'rreth ' + m + ' min në këmbë', straight: 'Largësia në vijë ajrore. Rruga mund të jetë pak më e gjatë.', fromCenter: 'nga qendra e Gjilanit', directions: 'Udhëzime', show: 'Shfaq në hartë', closest: 'Më të afërtat për ty', all: n => 'Të gjitha xhamitë (' + n + ')', data: 'Të dhënat e hartës:', mapLabel: 'Harta e xhamive', switchTo: 'Switch to English',
+    denied: 'Nuk u lejua vendndodhja. Aktivizoje te Cilësimet e telefonit (Privatësia > Vendndodhja) dhe provo sërish.', unavail: 'Vendndodhja nuk u gjet. Provo jashtë ose aktivizo GPS, pastaj provo sërish.', timeout: 'Gjetja e vendndodhjes zgjati shumë. Provo sërish.', unsupported: 'Ky shfletues nuk e mbështet vendndodhjen. Zgjidh një xhami nga lista.', far: d => 'Je rreth ' + d + ' km larg Gjilanit. Kjo hartë mbulon vetëm zonën e Gjilanit.', loadErr: 'Lista e xhamive nuk u ngarkua. Kontrollo internetin dhe rifresko faqen.', you: 'Ti je këtu' },
+  en: { title: 'Gjilan Mosques', find: 'Find nearest mosque', locating: 'Finding your location…', again: 'Find again', nearest: 'Nearest', selected: 'Selected mosque', walk: m => 'about ' + m + ' min walk', straight: 'Straight-line distance. The walking route may be a bit longer.', fromCenter: 'from Gjilan center', directions: 'Directions', show: 'Show on map', closest: 'Closest to you', all: n => 'All mosques (' + n + ')', data: 'Map data:', mapLabel: 'Map of mosques', switchTo: 'Ndërro në shqip',
+    denied: 'Location access was blocked. Turn it on in your phone settings (Privacy > Location) and try again.', unavail: 'Your location could not be found. Try outdoors or turn on GPS, then try again.', timeout: 'Finding your location took too long. Please try again.', unsupported: 'This browser cannot share your location. Pick a mosque from the list.', far: d => 'You are about ' + d + ' km from Gjilan. This map only covers the Gjilan area.', loadErr: 'The mosque list did not load. Check your connection and refresh the page.', you: 'You are here' }
+};
+let lang = 'sq';
+try { const v = localStorage.getItem('mf-lang'); if (v === 'en' || v === 'sq') lang = v; } catch (e) { lang = 'sq'; }
+const t = key => T[lang][key];
+
+const state = { mosques: [], me: null, nearestId: null, selId: null, markers: new Map(), youMarker: null, youCircle: null, msgKey: null, msgArg: null, msgBad: false };
+
+/* ---------- helpers ---------- */
+function km(a, b) {
+  const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const fmtDist = d => d < 1 ? Math.round(d * 1000 / 10) * 10 + ' m' : d.toFixed(d < 10 ? 1 : 0).replace('.', lang === 'sq' ? ',' : '.') + ' km';
+const walkMin = d => Math.max(1, Math.round(d * 1.25 / 4.8 * 60));   /* straight line x1.25 for streets, 4.8 km/h */
+const nameOf = m => lang === 'sq' ? m.name_sq : m.name_en;
+const origin = () => state.me || CENTER;
+const sorted = () => state.mosques.map(m => ({ m, d: km(origin(), [m.lat, m.lon]) })).sort((a, b) => a.d - b.d);
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+function say(key, arg, bad) {
+  state.msgKey = key; state.msgArg = arg; state.msgBad = !!bad;
+  const el = $('msg'); const v = key ? T[lang][key] : '';
+  el.textContent = typeof v === 'function' ? v(arg) : (v || '');
+  el.classList.toggle('bad', !!bad);
+}
+
+/* ---------- map ---------- */
+const map = L.map('map', { zoomControl: false, attributionControl: true }).setView(CENTER, 14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+function pinIcon(kind) { return L.divIcon({ className: '', html: '<div class="pin ' + kind + '">' + MOSQUE_SVG + '</div>', iconSize: kind.includes('near') ? [42, 42] : [34, 34], iconAnchor: kind.includes('near') ? [21, 42] : [17, 34] }); }
+function sheetPadding() { return window.innerWidth >= 900 ? { paddingTopLeft: [420, 80], paddingBottomRight: [40, 40] } : { paddingTopLeft: [30, 80], paddingBottomRight: [30, $('sheet').offsetHeight + 20] }; }
+function refreshPins() {
+  for (const m of state.mosques) {
+    const kind = (m.id === state.nearestId ? 'near' : '') + (m.id === state.selId ? ' sel' : '');
+    const mk = state.markers.get(m.id);
+    mk.setIcon(pinIcon(kind.trim()));
+    mk.setZIndexOffset(m.id === state.nearestId || m.id === state.selId ? 1000 : 0);
+  }
+}
+
+/* ---------- panel ---------- */
+function renderCard() {
+  const id = state.selId || state.nearestId;
+  const m = state.mosques.find(x => x.id === id);
+  $('card').hidden = !m;
+  if (!m) return;
+  const d = km(origin(), [m.lat, m.lon]), isNear = id === state.nearestId && !!state.me;
+  $('card').classList.toggle('near', isNear);
+  $('cardTag').textContent = isNear ? t('nearest') : t('selected');
+  $('cardName').textContent = nameOf(m);
+  $('cardMeta').textContent = fmtDist(d) + (state.me ? (d <= 5 ? ' · ' + t('walk')(walkMin(d)) : '') : ' ' + t('fromCenter'));
+  $('cardNote').textContent = state.me ? t('straight') : (m.source === 'auto' ? '' : m.place && !nameOf(m).includes(m.place) ? m.place : '');
+  $('dirBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lon + '&travelmode=walking';
+  $('appleBtn').href = 'https://maps.apple.com/?daddr=' + m.lat + ',' + m.lon + '&dirflg=w';
+  $('appleBtn').hidden = !isIOS;
+}
+function renderList() {
+  const rows = sorted(), shown = state.me ? rows.slice(0, 5) : rows;
+  $('listTitle').textContent = state.me ? t('closest') : t('all')(rows.length);
+  $('list').replaceChildren(...shown.map(({ m, d }) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'row' + (m.id === state.selId ? ' sel' : '');
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.innerHTML = DOT_SVG; dot.style.color = m.id === state.nearestId && state.me ? 'var(--gold)' : 'var(--green)';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = nameOf(m);
+    if (m.source !== 'auto' && m.place) { const pl = document.createElement('span'); pl.className = 'pl'; pl.textContent = m.place; nm.append(pl); }
+    const kmEl = document.createElement('span'); kmEl.className = 'km'; kmEl.textContent = fmtDist(d);
+    b.append(dot, nm, kmEl);
+    b.addEventListener('click', () => select(m.id, true));
+    li.append(b);
+    return li;
+  }));
+}
+function render() { renderCard(); renderList(); refreshPins(); }
+function select(id, fly) {
+  state.selId = id;
+  render();
+  const m = state.mosques.find(x => x.id === id);
+  if (fly && m) map.flyTo([m.lat, m.lon], Math.max(map.getZoom(), 16), { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.6 });
+  if (window.innerWidth < 900) $('sheet').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  $('map').setAttribute('aria-label', t('mapLabel'));
+  $('langBtn').textContent = lang === 'sq' ? 'EN' : 'SQ';
+  $('langBtn').setAttribute('aria-label', t('switchTo'));
+  if (state.me) $('findLabel').textContent = t('again');
+  for (const m of state.mosques) state.markers.get(m.id).setTooltipContent(nameOf(m));
+  if (state.youMarker) state.youMarker.setTooltipContent(t('you'));
+  say(state.msgKey, state.msgArg, state.msgBad);
+  if (state.mosques.length) render();
+}
+$('langBtn').addEventListener('click', () => { lang = lang === 'sq' ? 'en' : 'sq'; try { localStorage.setItem('mf-lang', lang); } catch (e) { /* storage blocked */ } applyLang(); });
+
+/* ---------- find nearest ---------- */
+function locate() {
+  if (!('geolocation' in navigator)) { say('unsupported', null, true); return; }
+  const btn = $('findBtn'); btn.disabled = true; $('findLabel').textContent = t('locating'); say(null);
+  navigator.geolocation.getCurrentPosition(pos => {
+    btn.disabled = false;
+    const me = [pos.coords.latitude, pos.coords.longitude];
+    state.me = me;
+    $('findLabel').textContent = t('again');
+    if (!state.youMarker) {
+      const youColor = getComputedStyle(document.documentElement).getPropertyValue('--you').trim() || '#2f7fe0';
+      state.youCircle = L.circle(me, { radius: pos.coords.accuracy, color: youColor, weight: 1, fillOpacity: 0.1 }).addTo(map);
+      state.youMarker = L.marker(me, { icon: L.divIcon({ className: '', html: '<div class="you"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 2000, keyboard: false }).addTo(map).bindTooltip(t('you'));
+    } else { state.youMarker.setLatLng(me); state.youCircle.setLatLng(me).setRadius(pos.coords.accuracy); }
+    const best = sorted()[0];
+    state.nearestId = best.m.id; state.selId = null;
+    const away = km(me, CENTER);
+    if (away > FAR_KM) say('far', Math.round(away)); else say(null);
+    render();
+    if (away > FAR_KM) map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
+    else map.fitBounds(L.latLngBounds([me, [best.m.lat, best.m.lon]]), Object.assign({ maxZoom: 17 }, sheetPadding()));
+  }, err => {
+    btn.disabled = false; $('findLabel').textContent = state.me ? t('again') : t('find');
+    say(err.code === 1 ? 'denied' : err.code === 3 ? 'timeout' : 'unavail', null, true);
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+}
+$('findBtn').addEventListener('click', locate);
+$('showBtn').addEventListener('click', () => { const id = state.selId || state.nearestId; if (id) select(id, true); });
+
+/* ---------- start ---------- */
+async function loadData() {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch('data/mosques.json', { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (e) { if (i === 2) throw e; await new Promise(r => setTimeout(r, 600 * 2 ** i)); }
+  }
+}
+loadData().then(list => {
+  state.mosques = list.filter(m => typeof m.lat === 'number' && typeof m.lon === 'number' && m.name_sq);
+  for (const m of state.mosques) {
+    const mk = L.marker([m.lat, m.lon], { icon: pinIcon(''), title: m.name_sq, riseOnHover: true }).addTo(map);
+    mk.bindTooltip(nameOf(m), { direction: 'top', offset: [0, -30] });
+    mk.on('click', () => select(m.id, false));
+    state.markers.set(m.id, mk);
+  }
+  applyLang();
+  map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
+}).catch(() => { $('list').replaceChildren(); say('loadErr', null, true); });
+applyLang();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.warn('Offline mode unavailable:', err));
+}
+</script>
+</body>
+</html>
