@@ -1,5 +1,5 @@
 /* Mosque Finder offline support: app files are saved on install; map tiles you have viewed are kept (up to 400). */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const APP = 'mf-app-' + VERSION;
 const TILES = 'mf-tiles';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/mosques.json', 'data/walk-graph.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
@@ -34,6 +34,21 @@ self.addEventListener('fetch', e => {
   if (url.pathname.endsWith('/data/mosques.json')) {
     /* mosque list: fresh copy when online, saved copy when offline */
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(APP).then(c => c.put(req, copy)); return res; }).catch(() => caches.match(req)));
+    return;
+  }
+  if (req.mode === 'navigate') {
+    /* the page itself: newest version when online (4 s limit), saved copy when offline */
+    e.respondWith((async () => {
+      try {
+        const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 4000);
+        const res = await fetch(req, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(timer);
+        if (res.ok) { const copy = res.clone(); caches.open(APP).then(c => c.put('./', copy)); }
+        return res;
+      } catch (err) {
+        return (await caches.match(req, { ignoreSearch: true })) || caches.match('./');
+      }
+    })());
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)));

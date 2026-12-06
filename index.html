@@ -462,7 +462,13 @@ loadData().then(list => {
   map.fitBounds(L.latLngBounds(state.mosques.map(m => [m.lat, m.lon])), sheetPadding());
 }).catch(() => { $('list').replaceChildren(); say('loadErr', null, true); });
 applyLang();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.warn('Offline mode unavailable:', err));
+if ('serviceWorker' in navigator) {
+  /* when a new version takes over, reload once so the update shows right away */
+  const hadOld = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadOld && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then(reg => reg.update()).catch(err => console.warn('Offline mode unavailable:', err));
+}
 }
 </script>
 </body>
